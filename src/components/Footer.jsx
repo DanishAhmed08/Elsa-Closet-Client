@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import logo from '../assets/logo.PNG'
+import logo from '../assets/logo.png'
 import { makeLogoTransparent } from '../utils/imageHelper'
 import './Footer.css'
 
