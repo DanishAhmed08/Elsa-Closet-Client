@@ -1,15 +1,67 @@
 import React, { useState, useEffect } from 'react'
-import logo from '../assets/logo.png'
-import { makeLogoTransparent } from '../utils/imageHelper'
+import { Link } from 'react-router-dom'
+import logo from '../assets/Logo Without BG.png'
+import { makeLogoTransparent, getCachedTransparentLogo } from '../utils/imageHelper'
+import { fastFetchJson, getCachedJson } from '../utils/fastCache'
+import { prefetchRoute } from '../utils/routePrefetch'
+import { LIMITS, clampText, validateEmail } from '../utils/validation'
 import './Footer.css'
+import { apiUrl } from '../config/api';
+
+const DEFAULT_SHOP_PAGES = [
+  { name: 'All Products', slug: 'all-products', path: '/shop/all-products' },
+  { name: 'UnStitched', slug: 'unstitched', path: '/unstitched' },
+  { name: 'Soft Prints', slug: 'soft-prints', path: '/shop/soft-prints' },
+]
 
 function Footer() {
-  const [cleanLogo, setCleanLogo] = useState(logo)
+  const [cleanLogo, setCleanLogo] = useState(() => getCachedTransparentLogo(logo))
+  const [newsletterEmail, setNewsletterEmail] = useState('')
+  const [newsletterMsg, setNewsletterMsg] = useState('')
+
+  const handleNewsletterSubmit = (e) => {
+    e.preventDefault()
+    const err = validateEmail(newsletterEmail, { required: true })
+    if (err) {
+      setNewsletterMsg(err)
+      return
+    }
+    setNewsletterMsg('Thank you for subscribing to Elsa Closet updates!')
+    setNewsletterEmail('')
+    setTimeout(() => setNewsletterMsg(''), 4000)
+  }
+  const [shopPages, setShopPages] = useState(() => {
+    const cached = getCachedJson(apiUrl('/api/shop-pages'))
+    return cached?.success && Array.isArray(cached.pages)
+      ? cached.pages
+      : DEFAULT_SHOP_PAGES
+  })
 
   useEffect(() => {
     makeLogoTransparent(logo, (transparentUrl) => {
       setCleanLogo(transparentUrl)
     })
+  }, [])
+
+  useEffect(() => {
+    let active = true
+    const loadShopPages = (force = false) => {
+      fastFetchJson(apiUrl('/api/shop-pages'), { ttlMs: 20000, force })
+        .then((data) => {
+          if (active && data?.success && Array.isArray(data.pages)) {
+            setShopPages(data.pages)
+          }
+        })
+        .catch(() => {})
+    }
+
+    const onUpdated = () => loadShopPages(true)
+    loadShopPages(false)
+    window.addEventListener('shop-pages-updated', onUpdated)
+    return () => {
+      active = false
+      window.removeEventListener('shop-pages-updated', onUpdated)
+    }
   }, [])
 
   return (
@@ -23,32 +75,51 @@ function Footer() {
             <circle cx="5.5" cy="18.5" r="2.5"></circle>
             <circle cx="18.5" cy="18.5" r="2.5"></circle>
           </svg>
-          <span>Free nationwide delivery on orders above Rs. 2,500 — Pakistan-wide!</span>
+          <span>Standard nationwide delivery PKR 250 across Pakistan — Cash on Delivery available!</span>
         </div>
-        <a href="#" className="delivery-order-btn">
+        <Link to="/shop/all-products" className="delivery-order-btn" onMouseEnter={() => prefetchRoute('shop')}>
           Order Now
-        </a>
+        </Link>
       </div>
 
       {/* Footer Main Content */}
       <div className="footer-content">
         {/* Column 1: Brand */}
         <div className="footer-brand-col">
-          <img src={cleanLogo} alt="Glamgirls Logo" className="footer-brand-logo" />
+          <img src={cleanLogo} alt="ElsaCloset Logo" className="footer-brand-logo" />
           <p className="footer-brand-desc">
             Bringing everyday elegance to the modern Pakistani woman. Fashion that's wearable, flattering, and made for real life — delivered to your door.
           </p>
 
           <div className="footer-newsletter">
             <h4 className="newsletter-title">Get style updates in your inbox</h4>
-            <div className="newsletter-form">
-              <input type="email" placeholder="Your email address" className="newsletter-input" />
-              <button className="newsletter-btn">Subscribe</button>
-            </div>
+            <form className="newsletter-form" onSubmit={handleNewsletterSubmit} noValidate>
+              <input
+                type="email"
+                placeholder="Your email address"
+                className="newsletter-input"
+                value={newsletterEmail}
+                onChange={(e) => {
+                  setNewsletterMsg('')
+                  setNewsletterEmail(clampText(e.target.value, LIMITS.EMAIL_MAX))
+                }}
+                maxLength={LIMITS.EMAIL_MAX}
+              />
+              <button type="submit" className="newsletter-btn">Subscribe</button>
+            </form>
+            {newsletterMsg && (
+              <p style={{ margin: '6px 0 0', fontSize: '0.76rem', color: '#8B4346' }}>{newsletterMsg}</p>
+            )}
           </div>
 
           <div className="footer-socials">
-            <a href="#" className="social-icon-circle" aria-label="Instagram">
+            <a
+              href="https://www.instagram.com/elsaclosetpk?avpt=aWJ2bnZwbzBzMDk5"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social-icon-circle"
+              aria-label="Instagram"
+            >
               <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg">
                 <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
@@ -58,11 +129,6 @@ function Footer() {
             <a href="#" className="social-icon-circle" aria-label="Facebook">
               <svg stroke="currentColor" fill="currentColor" strokeWidth="0" viewBox="0 0 320 512" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg">
                 <path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"></path>
-              </svg>
-            </a>
-            <a href="#" className="social-icon-circle" aria-label="WhatsApp">
-              <svg stroke="currentColor" fill="currentColor" strokeWidth="0" viewBox="0 0 448 512" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg">
-                <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"></path>
               </svg>
             </a>
             <a href="#" className="social-icon-circle" aria-label="TikTok">
@@ -77,12 +143,11 @@ function Footer() {
         <div className="footer-links-col">
           <h4 className="footer-col-title">SHOP</h4>
           <ul className="footer-links">
-            <li><a href="#">New Arrivals</a></li>
-            <li><a href="#">Collections</a></li>
-            <li><a href="#">Best Sellers</a></li>
-            <li><a href="#">Winter Luxe</a></li>
-            <li><a href="#">Embroidery</a></li>
-            <li><a href="#">Sale</a></li>
+            {shopPages.slice(0, 6).map((pg) => (
+              <li key={pg._id || pg.slug}>
+                <Link to={pg.path} onMouseEnter={() => prefetchRoute(pg.path)}>{pg.name}</Link>
+              </li>
+            ))}
           </ul>
         </div>
 
@@ -90,12 +155,12 @@ function Footer() {
         <div className="footer-links-col">
           <h4 className="footer-col-title">HELP</h4>
           <ul className="footer-links">
-            <li><a href="#">How to Order</a></li>
-            <li><a href="#">Size Guide</a></li>
-            <li><a href="#">Delivery Info</a></li>
-            <li><a href="#">Returns Policy</a></li>
-            <li><a href="#">FAQs</a></li>
-            <li><a href="#">Contact Us</a></li>
+            <li><Link to="/terms-and-conditions" onMouseEnter={() => prefetchRoute('terms')}>Terms and Conditions</Link></li>
+            <li><Link to="/privacy-policy" onMouseEnter={() => prefetchRoute('privacy')}>Privacy Policy</Link></li>
+            <li><Link to="/exchange-policy" onMouseEnter={() => prefetchRoute('exchange')}>Exchange Policy</Link></li>
+            <li><Link to="/shipping-delivery-policy" onMouseEnter={() => prefetchRoute('shipping')}>Shipping &amp; Delivery Policy</Link></li>
+            <li><Link to="/faqs" onMouseEnter={() => prefetchRoute('faqs')}>FAQs</Link></li>
+            <li><Link to="/contact" onMouseEnter={() => prefetchRoute('contact')}>Contact Us</Link></li>
           </ul>
         </div>
 
@@ -103,19 +168,29 @@ function Footer() {
         <div className="footer-contact-col">
           <h4 className="footer-col-title">GET IN TOUCH</h4>
           <div className="contact-cards-container">
-            <div className="contact-card">
+            <a
+              href="tel:+923482496283"
+              className="contact-card"
+              style={{ textDecoration: 'none', color: 'inherit' }}
+            >
               <div className="contact-icon-circle">
-                <svg stroke="currentColor" fill="currentColor" strokeWidth="0" viewBox="0 0 448 512" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"></path>
+                <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
                 </svg>
               </div>
               <div className="contact-info">
-                <span className="contact-title">WhatsApp Orders</span>
-                <span className="contact-detail">+92 300 1234567 · Fast response</span>
+                <span className="contact-title">Contact No</span>
+                <span className="contact-detail">0348 2496283 · Fast response</span>
               </div>
-            </div>
+            </a>
 
-            <div className="contact-card">
+            <a
+              href="https://www.instagram.com/elsaclosetpk?avpt=aWJ2bnZwbzBzMDk5"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact-card"
+              style={{ textDecoration: 'none', color: 'inherit' }}
+            >
               <div className="contact-icon-circle">
                 <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg">
                   <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
@@ -125,9 +200,9 @@ function Footer() {
               </div>
               <div className="contact-info">
                 <span className="contact-title">Instagram DM</span>
-                <span className="contact-detail">@glamgirlsboutique</span>
+                <span className="contact-detail">@elsaclosetpk</span>
               </div>
-            </div>
+            </a>
 
             <div className="contact-card">
               <div className="contact-icon-circle">

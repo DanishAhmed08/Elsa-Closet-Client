@@ -1,0 +1,310 @@
+/* ==========================================================================
+   RandomReviewPopup.css — Luxury Random Storefront Review Prompt
+   Matches Elsa Closet cream/dusty-rose design language
+   ========================================================================== */
+
+.rrp-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(30, 21, 21, 0.36);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: var(--font-secondary);
+  animation: rrpFadeIn 0.28s ease both;
+}
+
+@keyframes rrpFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.rrp-modal {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background: linear-gradient(180deg, #FFFDFB 0%, #FAF2EE 100%);
+  border: 1px solid rgba(191, 114, 111, 0.32);
+  border-radius: 24px;
+  padding: 32px 28px 26px;
+  box-shadow: 0 24px 60px rgba(30, 21, 21, 0.18);
+  text-align: center;
+  box-sizing: border-box;
+  animation: rrpSlideUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes rrpSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.rrp-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(180, 92, 88, 0.22);
+  background: rgba(255, 255, 255, 0.85);
+  color: #6B5C5A;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.rrp-close:hover {
+  background: #FFFFFF;
+  color: #1E1515;
+}
+
+.rrp-eyebrow {
+  display: inline-block;
+  font-family: var(--font-brand);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #B45C58;
+  margin-bottom: 8px;
+}
+
+.rrp-title {
+  margin: 0 0 8px;
+  font-family: var(--font-primary);
+  font-size: 1.78rem;
+  font-weight: 400;
+  color: #1E1515;
+  line-height: 1.15;
+}
+
+.rrp-italic {
+  font-style: italic;
+  color: #B45C58;
+}
+
+.rrp-sub {
+  margin: 0 0 18px;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: #5C4E4C;
+}
+
+.rrp-stars {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.rrp-star-btn {
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.rrp-star-btn:hover,
+.rrp-star-btn.is-active {
+  transform: scale(1.14);
+}
+
+.rrp-label-text {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #9E4E4B;
+  min-height: 18px;
+  margin-bottom: 14px;
+}
+
+.rrp-field {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.rrp-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 14px;
+  border-radius: 13px;
+  border: 1px solid #E4D2CE;
+  background: #FFFFFF;
+  color: #1E1515;
+  font-family: var(--font-secondary);
+  font-size: 0.86rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rrp-input:focus {
+  outline: none;
+  border-color: #B45C58;
+  box-shadow: 0 0 0 3px rgba(180, 92, 88, 0.14);
+}
+
+.rrp-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px 24px;
+  border-radius: 14px;
+  border: 1px solid #E4D2CE;
+  background: #FFFFFF;
+  color: #1E1515;
+  font-family: var(--font-secondary);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  resize: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rrp-textarea:focus {
+  outline: none;
+  border-color: #B45C58;
+  box-shadow: 0 0 0 3px rgba(180, 92, 88, 0.14);
+}
+
+.rrp-charcount {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  font-size: 0.7rem;
+  color: #9A8A86;
+}
+
+.rrp-error {
+  margin: 0 0 12px;
+  font-size: 0.8rem;
+  color: #8B3A3D;
+  font-weight: 500;
+}
+
+.rrp-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.rrp-submit {
+  width: 100%;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 9999px;
+  background: #B45C58;
+  color: #FFFFFF;
+  font-family: var(--font-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(180, 92, 88, 0.24);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.rrp-submit:hover:not(:disabled) {
+  background: #9E4E4A;
+  transform: translateY(-1px);
+}
+
+.rrp-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.rrp-later {
+  background: none;
+  border: none;
+  color: #6B5C5A;
+  font-family: var(--font-secondary);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 4px 10px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.rrp-later:hover {
+  color: #1E1515;
+}
+
+.rrp-thanks {
+  padding: 14px 6px;
+}
+
+.rrp-thanks-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: rgba(180, 92, 88, 0.14);
+  color: #B45C58;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 480px) {
+  .rrp-overlay {
+    padding: 12px;
+  }
+
+  .rrp-modal {
+    padding: 20px 18px 18px;
+    border-radius: 20px;
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+  }
+
+  .rrp-title {
+    font-size: 1.42rem;
+    margin-bottom: 6px;
+  }
+
+  .rrp-sub {
+    font-size: 0.8rem;
+    margin-bottom: 12px;
+  }
+
+  .rrp-label-text {
+    margin-bottom: 10px;
+  }
+
+  .rrp-field {
+    margin-bottom: 9px;
+  }
+
+  .rrp-input,
+  .rrp-textarea {
+    padding: 9px 12px;
+    font-size: 0.84rem;
+  }
+
+  .rrp-textarea {
+    padding-bottom: 22px;
+  }
+
+  .rrp-submit {
+    padding: 10.5px 20px;
+    font-size: 0.86rem;
+  }
+}

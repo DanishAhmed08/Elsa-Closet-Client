@@ -1,0 +1,374 @@
+/* ==========================================================================
+   Contact.css — Elsa Closet Luxury Boutique Contact Page
+   Fully namespaced with .ct-* so it never collides with Footer.css (.contact-*)
+   Strictly uses the 3 brand fonts & cream/dusty-rose palette (no green/red)
+   ========================================================================== */
+
+.ct-page {
+  min-height: 100vh;
+  background-color: #F5ECE5;
+  color: #261C1B;
+  font-family: var(--font-secondary);
+  display: flex;
+  flex-direction: column;
+}
+
+.ct-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 136px clamp(20px, 4vw, 48px) 84px;
+  box-sizing: border-box;
+}
+
+.ct-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(32px, 5vw, 68px);
+  align-items: start;
+}
+
+/* ── Left Editorial Column ── */
+.ct-info-col {
+  padding-top: 8px;
+}
+
+.ct-eyebrow {
+  display: inline-block;
+  font-family: var(--font-brand);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #BF726F;
+  margin-bottom: 14px;
+}
+
+.ct-title {
+  margin: 0 0 18px;
+  font-family: var(--font-primary);
+  font-size: clamp(2.2rem, 4.2vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: #1F1616;
+}
+
+.ct-title em {
+  font-style: italic;
+  font-weight: 500;
+  color: #BF726F;
+}
+
+.ct-subtitle {
+  margin: 0 0 32px;
+  font-size: 0.98rem;
+  line-height: 1.78;
+  color: #5A4B49;
+  max-width: 460px;
+}
+
+.ct-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.ct-highlight-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background-color: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(191, 114, 111, 0.18);
+  backdrop-filter: blur(8px);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.ct-highlight-card:hover {
+  border-color: rgba(191, 114, 111, 0.38);
+  transform: translateY(-1px);
+}
+
+.ct-highlight-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background-color: #FBF4F2;
+  border: 1px solid #EBD7D3;
+  color: #BF726F;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ct-highlight-body h3 {
+  margin: 0 0 3px;
+  font-family: var(--font-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #231919;
+}
+
+.ct-highlight-body p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: #6B5C5A;
+}
+
+.ct-faq-callout {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #5C4B48;
+}
+
+.ct-faq-link {
+  color: #9E5550;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.ct-faq-link:hover {
+  color: #BF726F;
+}
+
+/* ── Right Form Card ── */
+.ct-form-card {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(191, 114, 111, 0.2);
+  border-radius: 24px;
+  padding: clamp(26px, 3.6vw, 42px);
+  box-shadow: 0 18px 48px rgba(139, 67, 70, 0.08);
+}
+
+.ct-form-header {
+  margin-bottom: 26px;
+}
+
+.ct-form-heading {
+  margin: 0 0 6px;
+  font-family: var(--font-primary);
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: #1F1616;
+}
+
+.ct-form-note {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #705F5D;
+}
+
+.ct-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ct-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ct-label {
+  font-family: var(--font-brand);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7D4A48;
+}
+
+.ct-input,
+.ct-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 16px;
+  border-radius: 13px;
+  border: 1px solid #E4D2CE;
+  background-color: #FCF9F7;
+  color: #231919;
+  font-family: var(--font-secondary);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ct-textarea {
+  min-height: 148px;
+  resize: vertical;
+}
+
+.ct-input::placeholder,
+.ct-textarea::placeholder {
+  color: #A59390;
+}
+
+.ct-input:focus,
+.ct-textarea:focus {
+  outline: none;
+  border-color: #BF726F;
+  background-color: #FFFFFF;
+  box-shadow: 0 0 0 4px rgba(191, 114, 111, 0.14);
+}
+
+.ct-char-row {
+  display: flex;
+  justify-content: flex-end;
+  font-size: 0.76rem;
+  color: #9A8784;
+  margin-top: -2px;
+}
+
+/* Dusty-Rose Brand Feedback Alerts (No green/red) */
+.ct-feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 15px;
+  border-radius: 13px;
+  font-size: 0.89rem;
+  line-height: 1.55;
+}
+
+.ct-feedback.is-success {
+  background-color: #FBF4F2;
+  border: 1px solid #DFB9B4;
+  color: #7A3D3F;
+}
+
+.ct-feedback.is-error {
+  background-color: #F7EAE7;
+  border: 1px solid #C98682;
+  color: #6E3437;
+}
+
+.ct-feedback svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #BF726F;
+}
+
+.ct-submit-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 26px;
+  border: none;
+  border-radius: 999px;
+  background-color: #BF726F;
+  color: #FFFFFF;
+  font-family: var(--font-brand);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(191, 114, 111, 0.28);
+  transition: background-color 0.22s ease, transform 0.2s ease, box-shadow 0.22s ease, opacity 0.2s ease;
+}
+
+.ct-submit-btn:hover:not(:disabled) {
+  background-color: #A95F5A;
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px rgba(169, 95, 90, 0.34);
+}
+
+.ct-submit-btn:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+.ct-spinner {
+  animation: ctSpin 0.9s linear infinite;
+}
+
+@keyframes ctSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 920px) {
+  .ct-main {
+    padding: 96px 18px 56px;
+  }
+
+  .ct-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  /* Show Contact Form first on mobile so users can message immediately without scrolling */
+  .ct-form-card {
+    order: -1;
+  }
+
+  .ct-subtitle {
+    max-width: none;
+  }
+}
+
+@media (max-width: 540px) {
+  .ct-main {
+    padding: 82px 14px 44px;
+  }
+
+  .ct-form-card {
+    padding: 18px 16px;
+    border-radius: 20px;
+  }
+
+  .ct-form-header {
+    margin-bottom: 14px;
+  }
+
+  .ct-form-heading {
+    font-size: 1.38rem;
+    margin-bottom: 4px;
+  }
+
+  .ct-form-note {
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+
+  .ct-form {
+    gap: 12px;
+  }
+
+  .ct-field {
+    gap: 5px;
+  }
+
+  .ct-input,
+  .ct-textarea {
+    padding: 10px 13px;
+    font-size: 0.88rem;
+    border-radius: 11px;
+  }
+
+  .ct-textarea {
+    min-height: 92px;
+  }
+
+  .ct-submit-btn {
+    padding: 12px 20px;
+    font-size: 0.76rem;
+  }
+}

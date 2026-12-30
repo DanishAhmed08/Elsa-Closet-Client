@@ -1,0 +1,948 @@
+/* ==========================================================================
+   TrackOrder.css — Elsa Closet Guest-Safe Order Tracking Page
+   Search screen + Full-Viewport Live Tracking Screen matching Order Placed UI
+   ========================================================================== */
+
+.trk-page {
+  min-height: 100vh;
+  background-color: #F5ECE5;
+  color: #261C1B;
+  font-family: var(--font-secondary);
+  display: flex;
+  flex-direction: column;
+}
+
+.trk-main {
+  flex: 1;
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 148px clamp(18px, 4vw, 40px) 96px;
+  box-sizing: border-box;
+}
+
+.trk-hero {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.trk-eyebrow {
+  display: inline-block;
+  font-family: var(--font-brand);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #BF726F;
+  margin-bottom: 12px;
+}
+
+.trk-title {
+  margin: 0 0 12px;
+  font-family: var(--font-primary);
+  font-size: clamp(2.1rem, 4.2vw, 3rem);
+  font-weight: 500;
+  line-height: 1.12;
+  color: #1F1616;
+}
+
+.trk-title em {
+  font-style: italic;
+  color: #BF726F;
+  font-weight: 500;
+}
+
+.trk-subtitle {
+  margin: 0 auto;
+  max-width: 540px;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #5A4B49;
+}
+
+.trk-search-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(191, 114, 111, 0.22);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 14px 38px rgba(139, 67, 70, 0.07);
+}
+
+.trk-search-form {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.trk-input {
+  flex: 1;
+  padding: 13px 16px;
+  border-radius: 13px;
+  border: 1px solid #E4D2CE;
+  background: #FCF9F7;
+  color: #231919;
+  font-family: var(--font-secondary);
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.trk-input:focus {
+  outline: none;
+  border-color: #BF726F;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 4px rgba(191, 114, 111, 0.14);
+}
+
+.trk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border: none;
+  border-radius: 999px;
+  background: #BF726F;
+  color: #FFFFFF;
+  font-family: var(--font-brand);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.18s ease;
+}
+
+.trk-btn:hover:not(:disabled) {
+  background: #A95F5A;
+}
+
+.trk-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.trk-error {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #F7EAE7;
+  border: 1px solid #C98682;
+  color: #6E3437;
+  font-size: 0.88rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.trk-spin {
+  animation: trkSpin 0.9s linear infinite;
+}
+
+@keyframes trkSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   Full-Viewport Live Order Tracking Result Screen (Order Placed Aesthetic)
+   ========================================================================== */
+
+.trk-live-screen {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  background: radial-gradient(circle at 50% 42%, #FFFDFB 0%, #FAF1EC 62%, #F5E6DF 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(22px, 4vh, 48px) clamp(18px, 4.5vw, 56px);
+  box-sizing: border-box;
+  overflow-x: clip;
+  font-family: var(--font-secondary);
+}
+
+.trk-silk-accent {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  width: clamp(190px, 24vw, 340px);
+  height: auto;
+  opacity: 0.9;
+}
+
+.trk-silk-top-left {
+  top: 0;
+  left: 0;
+}
+
+.trk-silk-bottom-right {
+  bottom: 0;
+  right: 0;
+}
+
+.trk-live-center {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Brand Header: ——— ELSA CLOSET ——— */
+.trk-live-brand-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: clamp(10px, 1.8vh, 18px);
+}
+
+.trk-brand-hairline {
+  width: clamp(36px, 5vw, 64px);
+  height: 1px;
+  background: #BF726F;
+  opacity: 0.65;
+}
+
+.trk-live-brand {
+  font-family: var(--font-brand);
+  font-size: clamp(0.76rem, 1vw, 0.88rem);
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #9E524E;
+}
+
+/* Entrance Stagger */
+@keyframes trkFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.trk-stagger-1 {
+  animation: trkFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+}
+
+.trk-stagger-2 {
+  animation: trkFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+
+.trk-stagger-3 {
+  animation: trkFadeUp 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+}
+
+.trk-stagger-4 {
+  animation: trkFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+
+/* Heading */
+.trk-live-title {
+  margin: 0 0 clamp(10px, 1.8vh, 16px);
+  font-family: var(--font-primary);
+  font-size: clamp(2.4rem, 4.8vw, 3.85rem);
+  font-weight: 400;
+  color: #1E1515;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+.trk-serif-italic {
+  font-style: italic;
+  color: #B45C58;
+}
+
+/* Status Pill */
+.trk-live-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: rgba(191, 114, 111, 0.14);
+  color: #9E4E4B;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  margin-bottom: clamp(20px, 3.6vh, 36px);
+}
+
+.trk-live-status-pill.is-cancelled {
+  background: rgba(138, 126, 120, 0.16);
+  color: #6E5F5B;
+}
+
+.trk-live-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #B45C58;
+}
+
+.trk-live-status-pill.is-cancelled .trk-live-status-dot {
+  background: #8A7E78;
+}
+
+/* 4-Step Animated Motion Stepper */
+.trk-live-stepper {
+  width: 100%;
+  max-width: 610px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: clamp(18px, 3.2vh, 30px);
+}
+
+.trk-live-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  min-width: 88px;
+}
+
+.trk-step-circle-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.trk-tick-ripple {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: rgba(180, 92, 88, 0.16);
+  animation: trkTickPulse 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes trkTickPulse {
+  0% {
+    transform: scale(0.65);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(1.22);
+    opacity: 0.34;
+  }
+  100% {
+    transform: scale(1.06);
+    opacity: 0.22;
+  }
+}
+
+.trk-step-circle {
+  position: relative;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid #D3C6BF;
+  background: rgba(255, 255, 255, 0.72);
+  color: #6B5F5B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.trk-step-circle.is-done {
+  border-color: #B45C58;
+  background: #B45C58;
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(180, 92, 88, 0.24);
+  animation: trkBadgePop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes trkBadgePop {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.trk-step-circle.is-current {
+  border: 1.8px solid #B45C58;
+  background: rgba(255, 255, 255, 0.92);
+  color: #A6524E;
+  box-shadow: 0 0 0 0 rgba(180, 92, 88, 0.28);
+  animation: trkCurrentPulse 2s ease-in-out 0.9s infinite;
+}
+
+@keyframes trkCurrentPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(180, 92, 88, 0.26);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(180, 92, 88, 0);
+  }
+}
+
+.trk-step-check-svg {
+  width: 24px;
+  height: 24px;
+}
+
+.trk-tick-check {
+  stroke-dasharray: 34;
+  stroke-dashoffset: 34;
+  animation: trkTickDraw 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+}
+
+@keyframes trkTickDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.trk-live-step-label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #6B5F5B;
+  white-space: nowrap;
+}
+
+.trk-live-step.is-done .trk-live-step-label {
+  color: #A6524E;
+  font-weight: 600;
+}
+
+.trk-live-step.is-current .trk-live-step-label {
+  color: #1E1515;
+  font-weight: 600;
+}
+
+/* Connector Lines: Completed (solid rose) vs Active (animated motion shimmer) */
+.trk-live-line {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  border-radius: 999px;
+  background: #D6C9C2;
+  margin-top: 22px;
+  margin-left: -16px;
+  margin-right: -16px;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.trk-live-line.is-completed {
+  background: #B45C58;
+}
+
+.trk-live-line.is-active {
+  background: rgba(180, 92, 88, 0.24);
+}
+
+.trk-live-line.is-active::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: #B45C58;
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: trkLineDraw 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.32s forwards;
+}
+
+.trk-live-line.is-active::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -45%;
+  width: 45%;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 245, 242, 0.94) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: trkLineFlow 1.8s cubic-bezier(0.4, 0, 0.2, 1) 0.95s infinite;
+}
+
+@keyframes trkLineDraw {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes trkLineFlow {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(330%);
+    opacity: 0;
+  }
+}
+
+/* Cancelled Notice Box (replaces stepper for cancelled orders) */
+.trk-live-cancelled-box {
+  width: 100%;
+  max-width: 660px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  text-align: left;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: rgba(255, 252, 250, 0.9);
+  border: 1px solid rgba(191, 114, 111, 0.32);
+  margin-bottom: clamp(20px, 3.4vh, 30px);
+  box-sizing: border-box;
+}
+
+.trk-live-cancelled-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(180, 92, 88, 0.14);
+  color: #9E4E4B;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.trk-live-cancelled-copy p {
+  margin: 0 0 6px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #3C302E;
+}
+
+.trk-live-cancelled-links {
+  margin-bottom: 0 !important;
+  font-size: 0.84rem !important;
+}
+
+.trk-live-cancelled-links a {
+  color: #A6524E;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* Status Copy */
+.trk-live-message-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: clamp(20px, 3.5vh, 32px);
+  max-width: 660px;
+}
+
+.trk-live-message {
+  margin: 0;
+  color: #2B2220;
+  font-size: clamp(0.88rem, 1.15vw, 0.98rem);
+  line-height: 1.55;
+}
+
+.trk-live-message-sub {
+  color: #5C4E4C;
+  font-weight: 500;
+}
+
+/* Single Horizontal 4-Column Summary Strip Card */
+.trk-live-strip-card {
+  width: 100%;
+  background: rgba(255, 252, 250, 0.86);
+  border: 1px solid rgba(191, 114, 111, 0.36);
+  border-radius: 20px;
+  padding: clamp(18px, 2.6vh, 26px) clamp(18px, 2.4vw, 30px);
+  box-shadow: 0 10px 28px rgba(139, 67, 70, 0.06);
+  backdrop-filter: blur(8px);
+  display: grid;
+  grid-template-columns: 0.95fr 1.45fr 1fr 0.95fr;
+  text-align: left;
+  box-sizing: border-box;
+  margin-bottom: clamp(22px, 3.8vh, 36px);
+}
+
+.trk-strip-col {
+  padding: 2px clamp(14px, 1.8vw, 24px);
+  border-right: 1px solid #E9DDD6;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.trk-strip-col:first-child {
+  padding-left: 0;
+}
+
+.trk-strip-col:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.trk-strip-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-brand);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #9E524E;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.trk-strip-value {
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: #1E1515;
+  line-height: 1.42;
+  word-break: break-word;
+}
+
+.trk-strip-sub {
+  font-size: 0.84rem;
+  color: #5C4E4C;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.trk-strip-total {
+  font-family: var(--font-primary);
+  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+  font-weight: 500;
+  color: #A85350;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+/* Action Buttons & Subtle Underlined Home Link */
+.trk-live-actions-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(14px, 2.2vh, 20px);
+  width: 100%;
+}
+
+.trk-live-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.trk-primary-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 196px;
+  padding: 13px 30px;
+  border: none;
+  border-radius: 9999px;
+  background: #B45C58;
+  color: #FFFFFF;
+  font-family: var(--font-secondary);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(180, 92, 88, 0.25);
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.trk-primary-pill:hover {
+  background: #A04E4A;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(160, 78, 74, 0.32);
+}
+
+.trk-outline-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 196px;
+  padding: 12px 28px;
+  border-radius: 9999px;
+  background: rgba(255, 253, 251, 0.9);
+  border: 1.2px solid #C89691;
+  color: #1E1515;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.trk-outline-pill:hover {
+  background: #FFFFFF;
+  border-color: #B45C58;
+  color: #9E4E4B;
+  transform: translateY(-1px);
+}
+
+.trk-home-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #5C4E4C;
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 1px solid #9E8C88;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.trk-home-text-link:hover {
+  color: #A6524E;
+  border-bottom-color: #A6524E;
+}
+
+/* Laptop Height Tuning (1366x768 fits cleanly without scrolling) */
+@media (max-height: 780px) and (min-width: 901px) {
+  .trk-live-screen {
+    padding: 16px clamp(18px, 4vw, 48px);
+  }
+
+  .trk-live-brand-row {
+    margin-bottom: 8px;
+  }
+
+  .trk-live-title {
+    font-size: clamp(2.15rem, 4vw, 3.15rem);
+    margin-bottom: 8px;
+  }
+
+  .trk-live-status-pill {
+    margin-bottom: 18px;
+    padding: 5px 16px;
+    font-size: 0.8rem;
+  }
+
+  .trk-live-stepper {
+    margin-bottom: 16px;
+  }
+
+  .trk-step-circle {
+    width: 40px;
+    height: 40px;
+  }
+
+  .trk-live-line {
+    margin-top: 20px;
+  }
+
+  .trk-live-message-group {
+    margin-bottom: 18px;
+  }
+
+  .trk-live-strip-card {
+    padding: 16px 24px;
+    margin-bottom: 20px;
+  }
+
+  .trk-primary-pill,
+  .trk-outline-pill {
+    padding: 11px 24px;
+    font-size: 0.86rem;
+  }
+
+  .trk-live-actions-wrap {
+    gap: 12px;
+  }
+}
+
+/* Tablet Layout: 2x2 Strip Card */
+@media (max-width: 900px) {
+  .trk-live-strip-card {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 16px 20px;
+  }
+
+  .trk-strip-col {
+    padding: 12px 14px;
+    border-right: none;
+    border-bottom: 1px solid #EDE1DA;
+  }
+
+  .trk-strip-col:nth-child(odd) {
+    padding-left: 0;
+    border-right: 1px solid #EDE1DA;
+  }
+
+  .trk-strip-col:nth-child(even) {
+    padding-right: 0;
+  }
+
+  .trk-strip-col:nth-last-child(-n + 2) {
+    border-bottom: none;
+    padding-bottom: 4px;
+  }
+
+  .trk-strip-col:nth-child(-n + 2) {
+    padding-top: 4px;
+  }
+}
+
+/* Mobile Layout */
+@media (max-width: 680px) {
+  .trk-search-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 600px) {
+  .trk-live-screen {
+    padding: 20px 14px 24px;
+    align-items: flex-start;
+  }
+
+  .trk-live-center {
+    margin: auto 0;
+  }
+
+  .trk-live-brand-row {
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .trk-brand-hairline {
+    width: 28px;
+  }
+
+  .trk-live-brand {
+    font-size: 0.68rem;
+  }
+
+  .trk-live-title {
+    font-size: clamp(2rem, 9vw, 2.5rem);
+    margin-bottom: 8px;
+  }
+
+  .trk-live-status-pill {
+    font-size: 0.76rem;
+    padding: 5px 14px;
+    margin-bottom: 18px;
+  }
+
+  .trk-live-stepper {
+    margin-bottom: 16px;
+  }
+
+  .trk-live-step {
+    min-width: 64px;
+    gap: 6px;
+  }
+
+  .trk-step-circle {
+    width: 36px;
+    height: 36px;
+  }
+
+  .trk-live-line {
+    margin-top: 18px;
+    margin-left: -10px;
+    margin-right: -10px;
+  }
+
+  .trk-live-step-label {
+    font-size: 0.68rem;
+  }
+
+  .trk-live-message-group {
+    margin-bottom: 16px;
+  }
+
+  .trk-live-message {
+    font-size: 0.83rem;
+    line-height: 1.48;
+  }
+
+  .trk-live-strip-card {
+    grid-template-columns: 1fr;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+  }
+
+  .trk-strip-col,
+  .trk-strip-col:nth-child(odd),
+  .trk-strip-col:nth-child(even) {
+    padding: 10px 0;
+    border-right: none;
+    border-bottom: 1px solid #EDE1DA;
+  }
+
+  .trk-strip-col:first-child {
+    padding-top: 2px;
+  }
+
+  .trk-strip-col:last-child {
+    border-bottom: none;
+    padding-bottom: 2px;
+  }
+
+  .trk-live-actions {
+    width: 100%;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .trk-primary-pill,
+  .trk-outline-pill {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .trk-live-cancelled-box {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 420px) {
+  .trk-main {
+    padding: 118px 14px 68px;
+  }
+
+  .trk-live-step {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .trk-live-step-label {
+    white-space: normal;
+    text-align: center;
+    font-size: 0.64rem;
+    line-height: 1.2;
+  }
+
+  .trk-live-line {
+    margin-left: -6px;
+    margin-right: -6px;
+  }
+}

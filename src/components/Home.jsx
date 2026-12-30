@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import './Home.css'
 import Navbar from './Navbar'
 import Footer from './Footer'
+import { fastFetchJson } from '../utils/fastCache'
 import img1 from '../assets/img1.PNG'
 import img2 from '../assets/img2.PNG'
 import img3 from '../assets/img3.PNG'
@@ -19,143 +21,364 @@ import img14 from '../assets/img14.PNG'
 import img15 from '../assets/img15.PNG'
 import img16 from '../assets/img16.PNG'
 import img17 from '../assets/img17.PNG'
+import aboutEditorialImg from '../assets/About 2.png'
+import { apiUrl } from '../config/api';
+
+const DEFAULT_HERO_IMAGES = [img1, img2, img3]
+const DEFAULT_TESTIMONIAL_IMAGES = [img7, img8, img9, img10]
+const DEFAULT_INSTAGRAM_IMAGES = [img12, img13, img14, img15, img16, img17]
+
+const DEFAULT_INSTAGRAM_SECTION = {
+  handle: '@elsaclosetpk',
+  profileUrl: 'https://www.instagram.com/elsaclosetpk?avpt=aWJ2bnZwbzBzMDk5',
+  posts: [
+    { image: img12, postUrl: '', likes: '1.2K', comments: '48', caption: 'Style 1' },
+    { image: img13, postUrl: '', likes: '876', comments: '31', caption: 'Style 2' },
+    { image: img14, postUrl: '', likes: '943', comments: '27', caption: 'Style 3' },
+    { image: img15, postUrl: '', likes: '1.5K', comments: '62', caption: 'Style 4' },
+    { image: img16, postUrl: '', likes: '712', comments: '19', caption: 'Style 5' },
+    { image: img17, postUrl: '', likes: '1.1K', comments: '54', caption: 'Style 6' }
+  ]
+}
+
+const renderWrappedTitle = (text = '') => {
+  const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+  if (words.length <= 3) return text;
+  return (
+    <>
+      {words.slice(0, 3).join(' ')}
+      <br />
+      {words.slice(3).join(' ')}
+    </>
+  );
+};
+
+const getPersonInitials = (name = '') =>
+  String(name || 'VC')
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((n) => n[0]?.toUpperCase() || '')
+    .join('') || 'VC'
+
+const DEFAULT_HERO_SLIDES = [
+  {
+    image: img1,
+    badge: 'New Season',
+    title: ['Elegance Is Not', "A Style — It's", 'A Feeling.'],
+    subtitle: 'Crafted for the woman who moves through life with grace.'
+  },
+  {
+    image: img2,
+    badge: 'Exclusive Couture',
+    title: ['Crafted to', 'Define Your', 'Sophistication.'],
+    subtitle: 'Experience contemporary luxury tailored to your personal aesthetic.'
+  },
+  {
+    image: img3,
+    badge: 'Timeless Luxury',
+    title: ['Unveiling the', 'Art of Modern', 'Heritage.'],
+    subtitle: 'Indulge in couture pieces that speak of elegance and refinement.'
+  }
+]
+
+const DEFAULT_HERO_META = {
+  primaryBtnText: 'View Our Collection',
+  primaryBtnLink: '/shop/all-products',
+  secondaryBtnText: 'Explore Collections',
+  secondaryBtnLink: '#collections',
+  talkBtnText: 'Talk with Us',
+  metrics: [
+    { value: '10k+', label: 'Happy Customers', showStar: false },
+    { value: '500+', label: 'Styles Available', showStar: false },
+    { value: '4.9', label: 'Average Rating', showStar: true }
+  ]
+}
+
+const DEFAULT_COLLECTIONS_META = {
+  badge: 'Collections',
+  titleMain: 'Your Style,',
+  titleItalic: 'Your Story.',
+  viewAllBtnText: 'View All Collections',
+  currentlyViewingLabel: 'Currently Viewing',
+  discoverBtnText: 'Discover Style',
+  promoTitle: 'View Our Collection',
+  promoDesc: 'Explore our latest arrivals',
+  ratingMode: 'auto',
+  customRating: 4.8
+}
+
+const DEFAULT_COLLECTIONS_ITEMS = [
+  {
+    id: '01',
+    category: 'Winter Luxe',
+    title: 'Fleece Maxis & Cozy Fits',
+    tags: ['Fleece Maxis', 'Velvet Wraps', 'Cozy Kurtis', 'Warm Shawls'],
+    image: img6,
+    imageBadge: 'New Season',
+    imageText: 'For the woman who refuses to choose between warmth and elegance.'
+  },
+  {
+    id: '02',
+    category: 'Elegant Layers',
+    title: 'Long Coats & Statement Pieces',
+    tags: ['Trench Coats', 'Capes', 'Woolen Blazers'],
+    image: img6,
+    imageBadge: 'New Season',
+    imageText: 'Timeless outer garments tailored for modern sophistication.'
+  },
+  {
+    id: '03',
+    category: 'Graceful Embroidery',
+    title: 'Chikankari & Artisan Wear',
+    tags: ['Anarkalis', 'Chikankari Kurtas', 'Handwoven Dupattas'],
+    image: img6,
+    imageBadge: 'New Season',
+    imageText: 'Traditional heritage craftsmanship revived in contemporary cuts.'
+  },
+  {
+    id: '04',
+    category: 'Everyday Elegance',
+    title: 'Casual & Semi-Formal Wear',
+    tags: ['Linen Sets', 'Cotton Prints', 'Tunic Tops'],
+    image: img6,
+    imageBadge: 'New Season',
+    imageText: 'Easy silhouettes designed for everyday luxury.'
+  }
+]
+
+const DEFAULT_TESTIMONIALS_META = {
+  badge: 'Social Proof',
+  titleMain: '10,000+ Women',
+  titleItalic: "Can't Be Wrong.",
+  stats: [
+    { value: '10K+', label: 'Happy Customers' },
+    { value: '4.9', label: 'Average Rating' },
+    { value: '98%', label: 'Repeat Buyers' }
+  ]
+}
+
+const DEFAULT_TESTIMONIALS_ITEMS = [
+  {
+    id: 0,
+    name: 'Ayesha Khan',
+    handle: '@ayesha_style',
+    city: 'Lahore',
+    rating: 5,
+    reviewText: 'The fleece maxi I ordered is absolutely stunning. So warm, so elegant — I wore it to a family dinner and got compliments all night. Elsa Closet never disappoints!',
+    productName: 'Fleece Maxi',
+    image: img7
+  },
+  {
+    id: 1,
+    name: 'Fatima Ahmed',
+    handle: '@fatima_ahmed',
+    city: 'Karachi',
+    rating: 5,
+    reviewText: 'The Chikankari suit has such intricate details. The fabric is super breathable and perfect for summer dinners. Absolutely in love with the design!',
+    productName: 'Chikankari Suit',
+    image: img8
+  },
+  {
+    id: 2,
+    name: 'Zara Malik',
+    handle: '@zara_style',
+    city: 'Islamabad',
+    rating: 5,
+    reviewText: "I've been wearing the trench coat all winter and it still looks brand new. The fit is tailored beautifully, and it goes with everything.",
+    productName: 'Long Coat',
+    image: img9
+  },
+  {
+    id: 3,
+    name: 'Hira Siddiqui',
+    handle: '@hira_sid',
+    city: 'Multan',
+    rating: 5,
+    reviewText: 'Co-ord sets are usually hit or miss, but this one fits like a glove. The material is premium linen and feels very luxurious.',
+    productName: 'Co-ord Set',
+    image: img10
+  },
+  {
+    id: 4,
+    name: 'Sana Raza',
+    handle: '@sana_wear',
+    city: 'Faisalabad',
+    rating: 5,
+    reviewText: 'Their casual wear is my daily go-to. Highly recommended for working women who want to stay comfortable and chic.',
+    productName: 'Everyday Wear',
+    image: img7
+  }
+]
 
 function Home() {
   const [activeSlide, setActiveSlide] = useState(0)
+  const [slides, setSlides] = useState(DEFAULT_HERO_SLIDES)
+  const [heroMeta, setHeroMeta] = useState(DEFAULT_HERO_META)
+  const [collectionsMeta, setCollectionsMeta] = useState(DEFAULT_COLLECTIONS_META)
+  const [collectionsData, setCollectionsData] = useState(DEFAULT_COLLECTIONS_ITEMS)
+  const [testimonialsMeta, setTestimonialsMeta] = useState(DEFAULT_TESTIMONIALS_META)
+  const [testimonialsData, setTestimonialsData] = useState(DEFAULT_TESTIMONIALS_ITEMS)
+  const [instagramData, setInstagramData] = useState(DEFAULT_INSTAGRAM_SECTION)
+  const [liveStats, setLiveStats] = useState({
+    totalProducts: 0,
+    autoAverageRating: 0,
+    totalReviewCount: 0,
+    effectiveStoreRating: '0.0'
+  })
 
-  // Array of 3 luxury boutique background images and texts
-  const slides = [
-    {
-      image: img1,
-      badge: 'New Season',
-      title: ['Elegance Is Not', "A Style — It's", 'A Feeling.'],
-      subtitle: 'Crafted for the woman who moves through life with grace.'
-    },
-    {
-      image: img2,
-      badge: 'Exclusive Couture',
-      title: ['Crafted to', 'Define Your', 'Sophistication.'],
-      subtitle: 'Experience contemporary luxury tailored to your personal aesthetic.'
-    },
-    {
-      image: img3,
-      badge: 'Timeless Luxury',
-      title: ['Unveiling the', 'Art of Modern', 'Heritage.'],
-      subtitle: 'Indulge in couture pieces that speak of elegance and refinement.'
+  // Fetch live Home Hero & Collections configuration saved from Admin -> Edit Home Page
+  useEffect(() => {
+    let active = true
+    const loadHomeContent = (force = false) => {
+      fastFetchJson(apiUrl('/api/home-content'), { ttlMs: 20000, force })
+        .then((data) => {
+          if (!active || !data?.success) return
+          const hero = data?.content?.hero
+          if (hero) {
+            if (Array.isArray(hero.slides) && hero.slides.length > 0) {
+              const hydrated = hero.slides.map((s, idx) => ({
+                image: s.image || DEFAULT_HERO_IMAGES[(Number(s.defaultImageIndex ?? idx) || 0) % 3] || img1,
+                badge: s.badge || 'New Season',
+                title: Array.isArray(s.titleLines) && s.titleLines.length > 0
+                  ? s.titleLines
+                  : ['Elegance Is Not', "A Style — It's", 'A Feeling.'],
+                subtitle: s.subtitle || ''
+              }))
+              setSlides(hydrated)
+              setActiveSlide((prev) => (prev >= hydrated.length ? 0 : prev))
+            }
+
+            setHeroMeta({
+              primaryBtnText: hero.primaryBtnText || DEFAULT_HERO_META.primaryBtnText,
+              primaryBtnLink: DEFAULT_HERO_META.primaryBtnLink,
+              secondaryBtnText: hero.secondaryBtnText || DEFAULT_HERO_META.secondaryBtnText,
+              secondaryBtnLink: DEFAULT_HERO_META.secondaryBtnLink,
+              talkBtnText: DEFAULT_HERO_META.talkBtnText,
+              metrics: Array.isArray(hero.metrics) && hero.metrics.length > 0
+                ? hero.metrics.slice(0, 3)
+                : DEFAULT_HERO_META.metrics
+            })
+          }
+
+          const cs = data?.content?.collectionsSection
+          if (cs) {
+            setCollectionsMeta({
+              badge: cs.badge || DEFAULT_COLLECTIONS_META.badge,
+              titleMain: cs.titleMain || DEFAULT_COLLECTIONS_META.titleMain,
+              titleItalic: cs.titleItalic || DEFAULT_COLLECTIONS_META.titleItalic,
+              viewAllBtnText: cs.viewAllBtnText || DEFAULT_COLLECTIONS_META.viewAllBtnText,
+              currentlyViewingLabel: cs.currentlyViewingLabel || DEFAULT_COLLECTIONS_META.currentlyViewingLabel,
+              discoverBtnText: cs.discoverBtnText || DEFAULT_COLLECTIONS_META.discoverBtnText,
+              promoTitle: cs.promoTitle || DEFAULT_COLLECTIONS_META.promoTitle,
+              promoDesc: cs.promoDesc || DEFAULT_COLLECTIONS_META.promoDesc,
+              ratingMode: cs.ratingMode === 'custom' ? 'custom' : 'auto',
+              customRating: Number(cs.customRating) || 4.8
+            })
+
+            if (Array.isArray(cs.items) && cs.items.length > 0) {
+              const hydratedCols = cs.items.map((item, idx) => ({
+                id: String(idx + 1).padStart(2, '0'),
+                category: item.category || `Collection ${idx + 1}`,
+                title: item.title || 'Signature Collection',
+                tags: Array.isArray(item.tags) ? item.tags : [],
+                image: item.image || img6,
+                imageBadge: item.imageBadge || 'New Season',
+                imageText: item.imageText || ''
+              }))
+              setCollectionsData(hydratedCols)
+              setActiveCollection((prev) => (prev >= hydratedCols.length ? 0 : prev))
+            }
+          }
+
+          const ts = data?.content?.testimonialsSection
+          if (ts) {
+            setTestimonialsMeta({
+              badge: ts.badge || DEFAULT_TESTIMONIALS_META.badge,
+              titleMain: ts.titleMain || DEFAULT_TESTIMONIALS_META.titleMain,
+              titleItalic: ts.titleItalic || DEFAULT_TESTIMONIALS_META.titleItalic,
+              stats: Array.isArray(ts.stats) && ts.stats.length > 0
+                ? ts.stats.slice(0, 3)
+                : DEFAULT_TESTIMONIALS_META.stats
+            })
+
+            if (Array.isArray(ts.items) && ts.items.length > 0) {
+              const hydratedTests = ts.items.map((item, idx) => ({
+                id: idx,
+                name: item.name || 'Verified Customer',
+                handle: item.handle || '@customer',
+                city: item.city || 'Lahore',
+                rating: Math.min(5, Math.max(1, Math.round(Number(item.rating) || 5))),
+                reviewText: item.reviewText || '',
+                productName: item.productName || 'Signature Piece',
+                image:
+                  item.image ||
+                  DEFAULT_TESTIMONIAL_IMAGES[(Number(item.defaultImageIndex ?? idx) || 0) % 4] ||
+                  img7
+              }))
+              setTestimonialsData(hydratedTests)
+              setActiveTestimonial((prev) => (prev >= hydratedTests.length ? 0 : prev))
+            }
+          }
+
+          const igSec = data?.content?.instagramSection
+          if (igSec) {
+            const rawPosts = Array.isArray(igSec.posts) ? igSec.posts : []
+            setInstagramData({
+              handle: igSec.handle || DEFAULT_INSTAGRAM_SECTION.handle,
+              profileUrl: igSec.profileUrl || DEFAULT_INSTAGRAM_SECTION.profileUrl,
+              posts: Array.from({ length: 6 }, (_, idx) => {
+                const p = rawPosts[idx] || DEFAULT_INSTAGRAM_SECTION.posts[idx]
+                return {
+                  image: p?.image || DEFAULT_INSTAGRAM_IMAGES[idx % 6] || img12,
+                  postUrl: p?.postUrl || '',
+                  likes: p?.likes || DEFAULT_INSTAGRAM_SECTION.posts[idx].likes,
+                  comments: p?.comments || DEFAULT_INSTAGRAM_SECTION.posts[idx].comments,
+                  caption: p?.caption || `Style ${idx + 1}`
+                }
+              })
+            })
+          }
+
+          if (data?.liveStats) {
+            setLiveStats({
+              totalProducts: Number(data.liveStats.totalProducts) || 0,
+              autoAverageRating: Number(data.liveStats.autoAverageRating) || 0,
+              totalReviewCount: Number(data.liveStats.totalReviewCount) || 0,
+              effectiveStoreRating:
+                data.liveStats.effectiveStoreRating ||
+                (data?.content?.storeRating?.mode === 'custom'
+                  ? Number(data.content.storeRating.customValue || 4.9).toFixed(1)
+                  : Number(data.liveStats.autoAverageRating || 0).toFixed(1))
+            })
+          }
+        })
+        .catch(() => {})
     }
-  ]
+
+    const onUpdated = () => loadHomeContent(true)
+    loadHomeContent(false)
+    window.addEventListener('home-content-updated', onUpdated)
+    window.addEventListener('products-updated', onUpdated)
+    return () => {
+      active = false
+      window.removeEventListener('home-content-updated', onUpdated)
+      window.removeEventListener('products-updated', onUpdated)
+    }
+  }, [])
 
   const [isScrolled, setIsScrolled] = useState(false)
   const [activeCollection, setActiveCollection] = useState(0)
   const [activeTestimonial, setActiveTestimonial] = useState(0)
 
-  const testimonialsData = [
-    {
-      id: 0,
-      name: 'Ayesha Khan',
-      handle: '@ayesha_style',
-      city: 'Lahore',
-      rating: 5,
-      reviewText: 'The fleece maxi I ordered is absolutely stunning. So warm, so elegant — I wore it to a family dinner and got compliments all night. Glamgirls never disappoints!',
-      productName: 'Fleece Maxi',
-      image: img7
-    },
-    {
-      id: 1,
-      name: 'Fatima Ahmed',
-      handle: '@fatima_ahmed',
-      city: 'Karachi',
-      rating: 5,
-      reviewText: 'The Chikankari suit has such intricate details. The fabric is super breathable and perfect for summer dinners. Absolutely in love with the design!',
-      productName: 'Chikankari Suit',
-      image: img8
-    },
-    {
-      id: 2,
-      name: 'Zara Malik',
-      handle: '@zara_style',
-      city: 'Islamabad',
-      rating: 5,
-      reviewText: "I've been wearing the trench coat all winter and it still looks brand new. The fit is tailored beautifully, and it goes with everything.",
-      productName: 'Long Coat',
-      image: img9
-    },
-    {
-      id: 3,
-      name: 'Hira Siddiqui',
-      handle: '@hira_sid',
-      city: 'Multan',
-      rating: 5,
-      reviewText: 'Co-ord sets are usually hit or miss, but this one fits like a glove. The material is premium linen and feels very luxurious.',
-      productName: 'Co-ord Set',
-      image: img10
-    },
-    {
-      id: 4,
-      name: 'Sana Raza',
-      handle: '@sana_wear',
-      city: 'Faisalabad',
-      rating: 5,
-      reviewText: 'Their casual wear is my daily go-to. Highly recommended for working women who want to stay comfortable and chic.',
-      productName: 'Everyday Wear',
-      image: img7
-    }
-  ]
-
-  const collectionsData = [
-    {
-      id: '01',
-      category: 'Winter Luxe',
-      title: 'Fleece Maxis & Cozy Fits',
-      tags: ['Fleece Maxis', 'Velvet Wraps', 'Cozy Kurtis', 'Warm Shawls'],
-      imageText: 'For the woman who refuses to choose between warmth and elegance.',
-      metrics: {
-        styles: '200+',
-        rating: '4.9',
-        delivery: '48hr',
-        satisfaction: '100%'
-      }
-    },
-    {
-      id: '02',
-      category: 'Elegant Layers',
-      title: 'Long Coats & Statement Pieces',
-      tags: ['Trench Coats', 'Capes', 'Woolen Blazers'],
-      imageText: 'Timeless outer garments tailored for modern sophistication.',
-      metrics: {
-        styles: '120+',
-        rating: '4.8',
-        delivery: '48hr',
-        satisfaction: '100%'
-      }
-    },
-    {
-      id: '03',
-      category: 'Graceful Embroidery',
-      title: 'Chikankari & Artisan Wear',
-      tags: ['Anarkalis', 'Chikankari Kurtas', 'Handwoven Dupattas'],
-      imageText: 'Traditional heritage craftsmanship revived in contemporary cuts.',
-      metrics: {
-        styles: '150+',
-        rating: '4.9',
-        delivery: '72hr',
-        satisfaction: '100%'
-      }
-    },
-    {
-      id: '04',
-      category: 'Everyday Glam',
-      title: 'Casual & Semi-Formal Wear',
-      tags: ['Linen Sets', 'Cotton Prints', 'Tunic Tops'],
-      imageText: 'Easy silhouettes designed for everyday luxury.',
-      metrics: {
-        styles: '250+',
-        rating: '4.7',
-        delivery: '48hr',
-        satisfaction: '100%'
-      }
-    }
-  ]
+  const currentTestimonialItem = testimonialsData[activeTestimonial] || testimonialsData[0]
+  const currentCollectionItem = collectionsData[activeCollection] || collectionsData[0]
+  const totalProductsLabel = liveStats.totalProducts > 0 ? `${liveStats.totalProducts}+` : '0'
+  const displayedStoreRating =
+    liveStats.effectiveStoreRating ||
+    (collectionsMeta.ratingMode === 'custom'
+      ? Number(collectionsMeta.customRating || 4.9).toFixed(1)
+      : Number(liveStats.autoAverageRating || 0).toFixed(1))
 
   // Slideshow auto-rotation every 5 seconds
   useEffect(() => {
@@ -202,28 +425,25 @@ function Home() {
           {/* Left Side Content */}
           <div className="hero-left">
             <div className="badge">
-              <span className="dot-primary">•</span> {slides[activeSlide].badge}
+              <span className="dot-primary">•</span> {(slides[activeSlide] || slides[0]).badge}
             </div>
 
-            <h1 className="hero-title">
-              {slides[activeSlide].title.map((line, idx) => (
+            <h1 key={`hero-title-${activeSlide}`} className="hero-title">
+              {(slides[activeSlide] || slides[0]).title.map((line, idx) => (
                 <span key={idx}>{line}</span>
               ))}
             </h1>
 
-            <p className="hero-subtitle">
-              {slides[activeSlide].subtitle}
+            <p key={`hero-sub-${activeSlide}`} className="hero-subtitle">
+              {(slides[activeSlide] || slides[0]).subtitle}
             </p>
 
             <div className="hero-buttons">
-              <a href="https://wa.me/#" target="_blank" rel="noopener noreferrer" className="btn-primary">
-                <svg stroke="currentColor" fill="currentColor" strokeWidth="0" viewBox="0 0 448 512" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"></path>
-                </svg>
-                Shop via WhatsApp
-              </a>
-              <a href="#collections" className="btn-secondary">
-                Explore Collections
+              <Link to="/shop/all-products" className="btn-primary">
+                {heroMeta.primaryBtnText}
+              </Link>
+              <a href={heroMeta.secondaryBtnLink} className="btn-secondary">
+                {heroMeta.secondaryBtnText}
               </a>
             </div>
 
@@ -243,40 +463,41 @@ function Home() {
         {/* Footer Section */}
         <footer className="footer">
           {/* Scroll Indicator */}
-          <div className="scroll-indicator">
-            <span className="scroll-text">Scroll</span>
-            <div className="scroll-line"></div>
-          </div>
+          
 
           {/* Right Stack containing Metrics and Talk button */}
           <div className="footer-right-stack">
             {/* Glassmorphism Metrics */}
             <div className="metrics-container">
-              <div className="metric-card">
-                <div className="metric-num">10k+</div>
-                <div className="metric-label">Happy Customers</div>
-              </div>
-
-              <div className="metric-card">
-                <div className="metric-num">500+</div>
-                <div className="metric-label">Styles Available</div>
-              </div>
-
-              <div className="metric-card">
-                <div className="metric-num">
-                  4.9 <span className="star">★</span>
+              {heroMeta.metrics.map((m, idx) => (
+                <div key={idx} className="metric-card">
+                  <div className="metric-num">
+                    {idx === 2 || m.showStar ? displayedStoreRating : m.value}
+                    {m.showStar && (
+                      <>
+                        {' '}
+                        <span className="star">★</span>
+                      </>
+                    )}
+                  </div>
+                  <div className="metric-label">{m.label}</div>
                 </div>
-                <div className="metric-label">Average Rating</div>
-              </div>
+              ))}
             </div>
 
-            {/* Chat / Talk with us Button */}
-            <button className={`talk-btn ${isScrolled ? 'floating' : ''}`}>
-              <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="1.2em" width="1.2em" xmlns="http://www.w3.org/2000/svg">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            {/* Floating Manual Support Chat Button (WhatsApp Logo) */}
+            <a
+              href="https://wa.me/923482496283?text=Assalamualaikum!%20I%20have%20a%20question%20about%20Elsa%20Closet."
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`talk-btn talk-btn--whatsapp ${isScrolled ? 'floating' : ''}`}
+              aria-label="Chat with Elsa Closet on WhatsApp"
+              title="Chat with us on WhatsApp (0348 2496283)"
+            >
+              <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" className="talk-btn-wa-icon">
+                <path d="M16.004 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.353.616 4.651 1.787 6.675L2.667 29.333l6.835-1.792A13.28 13.28 0 0 0 16.004 29.333c7.363 0 13.329-5.973 13.329-13.333S23.367 2.667 16.004 2.667zm0 24.415a11.05 11.05 0 0 1-5.636-1.54l-.404-.24-4.055 1.064 1.083-3.952-.264-.42A11.036 11.036 0 0 1 4.92 16c0-6.112 4.972-11.084 11.084-11.084 2.961 0 5.744 1.153 7.836 3.247A11.014 11.014 0 0 1 27.087 16c0 6.112-4.972 11.082-11.083 11.082zm6.08-8.301c-.333-.167-1.972-.973-2.277-1.084-.306-.111-.528-.167-.75.167-.222.333-.861 1.084-1.056 1.306-.194.222-.389.25-.722.083-.333-.167-1.407-.519-2.681-1.654-.991-.884-1.66-1.976-1.855-2.309-.194-.333-.021-.514.146-.68.15-.15.333-.389.5-.583.167-.194.222-.333.333-.556.111-.222.056-.417-.028-.583-.083-.167-.75-1.806-1.028-2.473-.27-.65-.546-.562-.75-.573l-.639-.011c-.222 0-.583.083-.889.417-.306.333-1.167 1.14-1.167 2.779s1.195 3.223 1.361 3.445c.167.222 2.351 3.59 5.696 5.034.796.344 1.417.549 1.901.703.799.254 1.526.218 2.101.132.641-.096 1.972-.806 2.25-1.584.278-.778.278-1.445.194-1.584-.083-.139-.305-.222-.638-.389z" />
               </svg>
-              Talk with Us
-            </button>
+            </a>
           </div>
         </footer>
       </div>
@@ -322,19 +543,38 @@ function Home() {
           <div className="philosophy-grid">
             {/* Left Column */}
             <div className="philosophy-left">
-              <span className="philosophy-badge">Our Philosophy</span>
-              <h2 className="philosophy-title">
-                Fashion <em>for</em> Real Life.
-              </h2>
-              <p className="philosophy-text">
-                Glamgirls Boutique was built on one belief — that every woman deserves to feel beautiful in her everyday moments. Whether it's university, a family dinner, or a quiet evening out, we dress you for it all.
-              </p>
-              <a href="https://wa.me/#" target="_blank" rel="noopener noreferrer" className="philosophy-btn">
-                <svg stroke="currentColor" fill="currentColor" strokeWidth="0" viewBox="0 0 448 512" height="1.2em" width="1.2em" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"></path>
-                </svg>
-                Shop via WhatsApp
-              </a>
+              <div className="philosophy-left-top">
+                <span className="philosophy-badge">Our Philosophy</span>
+                <h2 className="philosophy-title">
+                  Fashion <em>for</em> Real Life.
+                </h2>
+                <p className="philosophy-text">
+                  Elsa Closet was built on one belief — that every woman deserves to feel beautiful in her everyday moments. Whether it's university, a family dinner, or a quiet evening out, we dress you for it all.
+                </p>
+                <Link to="/shop/all-products" className="philosophy-btn">
+                  <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="1.2em" width="1.2em" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <path d="M16 10a4 4 0 0 1-8 0"></path>
+                  </svg>
+                  View Our Collection
+                </Link>
+              </div>
+
+              <div className="philosophy-left-visual">
+                <img
+                  src={aboutEditorialImg}
+                  alt="Elsa Closet Signature Everyday Elegance"
+                  className="philosophy-left-img"
+                />
+                <span className="philosophy-visual-tag">Signature Edit</span>
+                <div className="philosophy-visual-caption">
+                  <span className="philosophy-visual-eyebrow">Elsa Closet Studio</span>
+                  <p className="philosophy-visual-line">
+                    Crafted for quiet confidence, from morning to evening.
+                  </p>
+                </div>
+              </div>
             </div>
 
             {/* Middle Column - Images */}
@@ -408,14 +648,14 @@ function Home() {
       <section className="collections-section" id="collections">
         <div className="collections-header">
           <div className="collections-header-left">
-            <span className="collections-badge">Collections</span>
+            <span className="collections-badge">{collectionsMeta.badge}</span>
             <h2 className="collections-title">
-              Your Style, <em>Your Story.</em>
+              {collectionsMeta.titleMain} <em>{collectionsMeta.titleItalic}</em>
             </h2>
           </div>
-          <button className="view-all-btn">
-            View All Collections &rarr;
-          </button>
+          <Link to="/shop/all-products" className="view-all-btn">
+            {collectionsMeta.viewAllBtnText} &rarr;
+          </Link>
         </div>
 
         <div className="collections-grid">
@@ -423,13 +663,13 @@ function Home() {
           <div className="collections-tabs">
             {collectionsData.map((col, index) => (
               <div
-                key={col.id}
+                key={`${col.id}-${index}`}
                 className={`collection-tab ${index === activeCollection ? 'active' : ''}`}
                 onClick={() => setActiveCollection(index)}
               >
                 <div className="tab-num">{col.id} &mdash; {col.category}</div>
-                <h3 className="tab-title">{col.title}</h3>
-                {index === activeCollection && (
+                <h3 className="tab-title">{renderWrappedTitle(col.title)}</h3>
+                {index === activeCollection && Array.isArray(col.tags) && col.tags.length > 0 && (
                   <div className="tab-tags">
                     {col.tags.map((tag, tIdx) => (
                       <span key={tIdx} className="tab-tag">{tag}</span>
@@ -442,60 +682,68 @@ function Home() {
 
           {/* Middle Column - Main Image */}
           <div className="collection-image-container">
-            <img src={img6} alt={collectionsData[activeCollection].title} className="collection-main-img" />
-            <span className="collection-img-badge">New Season</span>
+            <img
+              src={currentCollectionItem.image || img6}
+              alt={currentCollectionItem.title}
+              className="collection-main-img"
+            />
+            <span className="collection-img-badge">
+              {currentCollectionItem.imageBadge || 'New Season'}
+            </span>
             <div className="collection-img-overlay">
-              {collectionsData[activeCollection].imageText}
+              {currentCollectionItem.imageText}
             </div>
           </div>
 
           {/* Right Column - Status & Metrics */}
           <div className="collections-right">
             <div className="currently-viewing-card">
-              <span className="currently-badge">Currently Viewing</span>
-              <h3 className="currently-title">{collectionsData[activeCollection].title}</h3>
-              <button className="discover-btn">
-                Discover Style &rarr;
-              </button>
+              <span className="currently-badge">{collectionsMeta.currentlyViewingLabel}</span>
+              <h3 className="currently-title">{renderWrappedTitle(currentCollectionItem.title)}</h3>
+              <Link to="/shop/all-products" className="discover-btn">
+                {collectionsMeta.discoverBtnText} &rarr;
+              </Link>
             </div>
 
             <div className="metrics-mini-grid">
               <div className="metric-mini-card">
-                <div className="metric-mini-num">{collectionsData[activeCollection].metrics.styles}</div>
-                <div className="metric-mini-label">Styles in this collection</div>
+                <div className="metric-mini-num">{totalProductsLabel}</div>
+                <div className="metric-mini-label">Products</div>
               </div>
 
               <div className="metric-mini-card">
                 <div className="metric-mini-num">
-                  {collectionsData[activeCollection].metrics.rating}
+                  {displayedStoreRating}
                   <span className="star-color"> ★</span>
                 </div>
                 <div className="metric-mini-label">Customer rating</div>
               </div>
 
               <div className="metric-mini-card">
-                <div className="metric-mini-num">{collectionsData[activeCollection].metrics.delivery}</div>
-                <div className="metric-mini-label">Avg. delivery time</div>
+                <div className="metric-mini-num">7 Days</div>
+                <div className="metric-mini-label">Delivery within 7 days</div>
               </div>
 
               <div className="metric-mini-card">
-                <div className="metric-mini-num">{collectionsData[activeCollection].metrics.satisfaction}</div>
+                <div className="metric-mini-num">100%</div>
                 <div className="metric-mini-label">Satisfaction guaranteed</div>
               </div>
             </div>
 
-            {/* WhatsApp Promo Card */}
-            <a href="https://wa.me/#" target="_blank" rel="noopener noreferrer" className="whatsapp-promo-card">
-              <div className="whatsapp-promo-left">
-                <div className="promo-title">Order via WhatsApp</div>
-                <div className="promo-desc">Fast response - Secure delivery</div>
+            {/* Bottom Promo Card */}
+            <Link to="/shop/all-products" className="collection-promo-card">
+              <div className="collection-promo-left">
+                <div className="promo-title">{collectionsMeta.promoTitle}</div>
+                <div className="promo-desc">{collectionsMeta.promoDesc}</div>
               </div>
-              <div className="whatsapp-promo-icon">
-                <svg stroke="currentColor" fill="currentColor" strokeWidth="0" viewBox="0 0 448 512" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"></path>
+              <div className="collection-promo-icon">
+                <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                  <line x1="3" y1="6" x2="21" y2="6"></line>
+                  <path d="M16 10a4 4 0 0 1-8 0"></path>
                 </svg>
               </div>
-            </a>
+            </Link>
           </div>
         </div>
       </section>
@@ -504,26 +752,22 @@ function Home() {
       <section className="testimonials-section" id="testimonials">
         <div className="testimonials-header">
           <div className="testimonials-header-left">
-            <span className="testimonials-badge">Social Proof</span>
+            <span className="testimonials-badge">{testimonialsMeta.badge}</span>
             <h2 className="testimonials-title">
-              10,000+ Women <br />
-              <em>Can't Be Wrong.</em>
+              {testimonialsMeta.titleMain} <br />
+              <em>{testimonialsMeta.titleItalic}</em>
             </h2>
           </div>
           
           <div className="testimonials-header-right">
-            <div className="stat-item">
-              <span className="stat-number">10K+</span>
-              <span className="stat-label">Happy Customers</span>
-            </div>
-            <div className="stat-item">
-              <span className="stat-number">4.9</span>
-              <span className="stat-label">Average Rating</span>
-            </div>
-            <div className="stat-item">
-              <span className="stat-number">98%</span>
-              <span className="stat-label">Repeat Buyers</span>
-            </div>
+            {testimonialsMeta.stats.map((st, idx) => (
+              <div key={idx} className="stat-item">
+                <span className="stat-number">
+                  {idx === 1 ? displayedStoreRating : st.value}
+                </span>
+                <span className="stat-label">{st.label}</span>
+              </div>
+            ))}
           </div>
         </div>
 
@@ -531,25 +775,25 @@ function Home() {
           {/* Left Column: Active Testimonial Card */}
           <div className="active-testimonial-card">
             <div className="star-rating">
-              {"★".repeat(testimonialsData[activeTestimonial].rating)}
+              {"★".repeat(currentTestimonialItem.rating || 5)}
             </div>
             <p className="testimonial-text">
-              "{testimonialsData[activeTestimonial].reviewText}"
+              "{currentTestimonialItem.reviewText}"
             </p>
             <div className="testimonial-footer">
               <div className="testimonial-user-info">
                 <div className="user-avatar-initials">
-                  {testimonialsData[activeTestimonial].name.split(' ').map(n => n[0]).join('')}
+                  {getPersonInitials(currentTestimonialItem.name)}
                 </div>
                 <div>
-                  <h4 className="user-name">{testimonialsData[activeTestimonial].name}</h4>
+                  <h4 className="user-name">{currentTestimonialItem.name}</h4>
                   <span className="user-handle">
-                    {testimonialsData[activeTestimonial].handle} &bull; {testimonialsData[activeTestimonial].city}
+                    {currentTestimonialItem.handle} &bull; {currentTestimonialItem.city}
                   </span>
                 </div>
               </div>
               <span className="product-badge-pink">
-                {testimonialsData[activeTestimonial].productName}
+                {currentTestimonialItem.productName}
               </span>
             </div>
           </div>
@@ -557,8 +801,8 @@ function Home() {
           {/* Middle Column: Active Product Image */}
           <div className="testimonial-image-container">
             <img 
-              src={testimonialsData[activeTestimonial].image} 
-              alt={testimonialsData[activeTestimonial].productName} 
+              src={currentTestimonialItem.image} 
+              alt={currentTestimonialItem.productName} 
               className="testimonial-main-img" 
             />
           </div>
@@ -567,12 +811,12 @@ function Home() {
           <div className="testimonials-tabs">
             {testimonialsData.map((test, index) => (
               <div
-                key={test.id}
+                key={`${test.id}-${index}`}
                 className={`testimonial-tab ${index === activeTestimonial ? 'active' : ''}`}
                 onClick={() => setActiveTestimonial(index)}
               >
                 <div className="tab-avatar-initials">
-                  {test.name.split(' ').map(n => n[0]).join('')}
+                  {getPersonInitials(test.name)}
                 </div>
                 <div className="tab-info">
                   <span className="tab-name">{test.name}</span>
@@ -582,42 +826,6 @@ function Home() {
             ))}
           </div>
         </div>
-
-        {/* Separator line */}
-        <hr className="section-divider" />
-
-        {/* As Seen On Section */}
-        <div className="as-seen-on-container">
-          <span className="as-seen-on-badge">As Seen On</span>
-          <div className="influencers-grid">
-            <div className="influencer-card" style={{ backgroundImage: `url(${img8})` }}>
-              <div className="influencer-overlay"></div>
-              <span className="featured-badge">Featured</span>
-              <div className="influencer-info">
-                <h4 className="influencer-name">Noor Fatima</h4>
-                <span className="influencer-handle">@noorfatima_pk &bull; 125K followers</span>
-              </div>
-            </div>
-
-            <div className="influencer-card" style={{ backgroundImage: `url(${img9})` }}>
-              <div className="influencer-overlay"></div>
-              <span className="featured-badge">Featured</span>
-              <div className="influencer-info">
-                <h4 className="influencer-name">Mahnoor Ali</h4>
-                <span className="influencer-handle">@mahnoor.style &bull; 89K followers</span>
-              </div>
-            </div>
-
-            <div className="influencer-card" style={{ backgroundImage: `url(${img10})` }}>
-              <div className="influencer-overlay"></div>
-              <span className="featured-badge">Featured</span>
-              <div className="influencer-info">
-                <h4 className="influencer-name">Rida Baig</h4>
-                <span className="influencer-handle">@ridabaig_official &bull; 210K followers</span>
-              </div>
-            </div>
-          </div>
-        </div>
       </section>
 
       {/* Glam Moment Section */}
@@ -625,14 +833,14 @@ function Home() {
         <div className="glam-moment-container">
           {/* Left Column - Image */}
           <div className="glam-moment-image-wrapper">
-            <img src={img11} alt="Glamour Outfit" className="glam-moment-img" />
+            <img src={img11} alt="Elsa Closet Signature Outfit" className="glam-moment-img" />
           </div>
 
           {/* Right Column - Text Details */}
           <div className="glam-moment-content">
-            <div className="glam-watermark">G</div>
+            <div className="glam-watermark">E</div>
             
-            <span className="glam-moment-badge">THE GLAM MOMENT</span>
+            <span className="glam-moment-badge">THE ELSA MOMENT</span>
             
             <h2 className="glam-moment-title">
               You Don't <br />
@@ -641,7 +849,7 @@ function Home() {
             </h2>
 
             <p className="glam-moment-desc">
-              When you wear Glamgirls, something shifts. It's not just fabric — it's the way you carry yourself. The way you walk into a room. The way you catch your own reflection and smile.
+              When you wear Elsa Closet, something shifts. It's not just fabric — it's the way you carry yourself. The way you walk into a room. The way you catch your own reflection and smile.
             </p>
 
             <ul className="glam-moment-list">
@@ -675,10 +883,10 @@ function Home() {
             </ul>
 
             <div className="glam-moment-actions">
-              <a href="https://wa.me/#" target="_blank" rel="noopener noreferrer" className="btn-glam-primary">
-                Find Your Glam Look &rarr;
-              </a>
-              <a href="https://instagram.com/#" target="_blank" rel="noopener noreferrer" className="btn-glam-secondary">
+              <Link to="/shop/all-products" className="btn-glam-primary">
+                Find Your Signature Look &rarr;
+              </Link>
+              <a href="https://www.instagram.com/elsaclosetpk?avpt=aWJ2bnZwbzBzMDk5" target="_blank" rel="noopener noreferrer" className="btn-glam-secondary">
                 <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="1.1em" width="1.1em" xmlns="http://www.w3.org/2000/svg">
                   <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
                   <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
@@ -742,14 +950,16 @@ function Home() {
             <div className="step-badge-top">
               <span className="step-number-text">02</span>
               <div className="step-icon-badge">
-                <svg stroke="currentColor" fill="currentColor" strokeWidth="0" viewBox="0 0 448 512" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"></path>
+                <svg stroke="currentColor" fill="none" strokeWidth="2.5" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="9" cy="21" r="1"></circle>
+                  <circle cx="20" cy="21" r="1"></circle>
+                  <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
                 </svg>
               </div>
             </div>
-            <h3 className="step-title">Screenshot & Send</h3>
+            <h3 className="step-title">Add to Cart</h3>
             <p className="step-desc">
-              Screenshot your favourite look and send it directly to us on WhatsApp or Instagram DM.
+              Select your preferred size, colour, and quantity, then add your favourite items to your shopping cart.
             </p>
           </div>
 
@@ -769,9 +979,9 @@ function Home() {
                 </svg>
               </div>
             </div>
-            <h3 className="step-title">Confirm Your Order</h3>
+            <h3 className="step-title">Secure Checkout</h3>
             <p className="step-desc">
-              Share your size, colour preference, and delivery address. We confirm everything with you personally.
+              Enter your shipping details, choose your payment method, and place your order securely in just a few clicks.
             </p>
           </div>
 
@@ -796,7 +1006,7 @@ function Home() {
             </div>
             <h3 className="step-title">Delivered to Your Door</h3>
             <p className="step-desc">
-              Sit back and relax. Your order is packed with care and delivered nationwide across Pakistan.
+              Sit back and relax. We'll carefully pack your order and deliver it safely to your doorstep anywhere in Pakistan.
             </p>
           </div>
         </div>
@@ -835,12 +1045,14 @@ function Home() {
             </div>
 
             <div className="cta-banner-right">
-              <a href="https://wa.me/#" target="_blank" rel="noopener noreferrer" className="cta-whatsapp-btn">
-                <svg stroke="currentColor" fill="currentColor" strokeWidth="0" viewBox="0 0 448 512" height="1.1em" width="1.1em" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"></path>
+              <Link to="/shop/all-products" className="cta-shop-btn">
+                <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="1.1em" width="1.1em" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                  <line x1="3" y1="6" x2="21" y2="6"></line>
+                  <path d="M16 10a4 4 0 0 1-8 0"></path>
                 </svg>
-                Order on WhatsApp
-              </a>
+                View Our Collection
+              </Link>
             </div>
           </div>
         </div>
@@ -854,11 +1066,11 @@ function Home() {
             <span className="community-badge">OUR COMMUNITY</span>
             <h2 className="community-title">
               Join the <br />
-              <em>Glam</em> <br />
+              <em>Style</em> <br />
               Movement.
             </h2>
             <p className="community-desc">
-              Over 50,000 women across Pakistan follow Glamgirls Boutique for daily style inspiration, new drops, and exclusive offers. Be part of a community that celebrates confidence, elegance, and real fashion.
+              Over 50,000 women across Pakistan follow Elsa Closet for daily style inspiration, new drops, and exclusive offers. Be part of a community that celebrates confidence, elegance, and real fashion.
             </p>
 
             <ul className="community-perks">
@@ -902,20 +1114,27 @@ function Home() {
             </ul>
 
             <div className="community-actions">
-              <a href="https://instagram.com/glamgirlsboutique" target="_blank" rel="noopener noreferrer" className="btn-community-primary">
+              <a
+                href={instagramData.profileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-community-primary"
+              >
                 <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="1.1em" width="1.1em" xmlns="http://www.w3.org/2000/svg">
                   <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
                   <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
                   <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
                 </svg>
-                Follow @glamgirlsboutique
+                Follow {instagramData.handle}
               </a>
-              <a href="https://wa.me/#" target="_blank" rel="noopener noreferrer" className="btn-community-secondary">
-                <svg stroke="currentColor" fill="currentColor" strokeWidth="0" viewBox="0 0 448 512" height="1.1em" width="1.1em" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"></path>
+              <Link to="/shop/all-products" className="btn-community-secondary">
+                <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="1.1em" width="1.1em" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                  <line x1="3" y1="6" x2="21" y2="6"></line>
+                  <path d="M16 10a4 4 0 0 1-8 0"></path>
                 </svg>
-                Message on WhatsApp
-              </a>
+                View Our Collection
+              </Link>
             </div>
 
             <div className="community-social-proof">
@@ -940,56 +1159,39 @@ function Home() {
                     <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
                   </svg>
                 </div>
-                <span className="ig-handle-text">@glamgirlsboutique</span>
+                <span className="ig-handle-text">{instagramData.handle}</span>
               </div>
-              <a href="https://instagram.com/glamgirlsboutique" target="_blank" rel="noopener noreferrer" className="ig-view-profile">
+              <a
+                href={instagramData.profileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ig-view-profile"
+              >
                 View Profile &rarr;
               </a>
             </div>
 
             <div className="instagram-grid">
-              <div className="ig-img-wrapper">
-                <img src={img12} alt="Style 1" className="ig-img" />
-                <div className="ig-img-stats">
-                  <span className="ig-stat">♥ 1.2K</span>
-                  <span className="ig-stat">💬 48</span>
-                </div>
-              </div>
-              <div className="ig-img-wrapper">
-                <img src={img13} alt="Style 2" className="ig-img" />
-                <div className="ig-img-stats">
-                  <span className="ig-stat">♥ 876</span>
-                  <span className="ig-stat">💬 31</span>
-                </div>
-              </div>
-              <div className="ig-img-wrapper">
-                <img src={img14} alt="Style 3" className="ig-img" />
-                <div className="ig-img-stats">
-                  <span className="ig-stat">♥ 943</span>
-                  <span className="ig-stat">💬 27</span>
-                </div>
-              </div>
-              <div className="ig-img-wrapper">
-                <img src={img15} alt="Style 4" className="ig-img" />
-                <div className="ig-img-stats">
-                  <span className="ig-stat">♥ 1.5K</span>
-                  <span className="ig-stat">💬 62</span>
-                </div>
-              </div>
-              <div className="ig-img-wrapper">
-                <img src={img16} alt="Style 5" className="ig-img" />
-                <div className="ig-img-stats">
-                  <span className="ig-stat">♥ 712</span>
-                  <span className="ig-stat">💬 19</span>
-                </div>
-              </div>
-              <div className="ig-img-wrapper">
-                <img src={img17} alt="Style 6" className="ig-img" />
-                <div className="ig-img-stats">
-                  <span className="ig-stat">♥ 1.1K</span>
-                  <span className="ig-stat">💬 54</span>
-                </div>
-              </div>
+              {instagramData.posts.map((post, idx) => (
+                <a
+                  key={`ig-post-${idx}`}
+                  href={post.postUrl || instagramData.profileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ig-img-wrapper"
+                  aria-label={`View ${post.caption || `Instagram post ${idx + 1}`} on Instagram`}
+                >
+                  <img
+                    src={post.image || DEFAULT_INSTAGRAM_IMAGES[idx % 6]}
+                    alt={post.caption || `Style ${idx + 1}`}
+                    className="ig-img"
+                  />
+                  <div className="ig-img-stats">
+                    <span className="ig-stat">♥ {post.likes}</span>
+                    <span className="ig-stat">💬 {post.comments}</span>
+                  </div>
+                </a>
+              ))}
             </div>
           </div>
         </div>

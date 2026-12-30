@@ -1,0 +1,753 @@
+/* ==========================================================================
+   AdminNotifications.css — Luxury Boutique Notifications Center
+   Strictly 3-font system & cohesive dusty-rose/blush palette (no green/red)
+   ========================================================================== */
+
+.anot-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  min-height: calc(100vh - 128px);
+  font-family: var(--admin-font-secondary);
+  color: #261C1B;
+}
+
+/* ── KPI STRIP ── */
+.anot-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.anot-kpi-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  background: #FFFFFF;
+  border: 1px solid #EFE4DF;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(145, 100, 95, 0.05);
+}
+
+.anot-kpi-card.highlight {
+  background: linear-gradient(135deg, #FDF6F5 0%, #F9ECEA 100%);
+  border-color: #EAD3CF;
+}
+
+.anot-kpi-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #FBF0EE;
+  color: #BF726F;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.anot-kpi-label {
+  display: block;
+  font-size: 0.76rem;
+  color: #847270;
+  margin-bottom: 2px;
+}
+
+.anot-kpi-val {
+  font-family: var(--admin-font-primary);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: #261C1B;
+}
+
+.anot-kpi-sub {
+  font-family: var(--admin-font-secondary);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #9E5550;
+}
+
+/* ── TOOLBAR CARD ── */
+.anot-toolbar-card {
+  background: #FFFFFF;
+  border: 1px solid #EFE4DF;
+  border-radius: 18px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 8px 24px rgba(145, 100, 95, 0.04);
+}
+
+.anot-category-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.anot-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid #EBE0DC;
+  background: #FCF9F8;
+  color: #4D3F3E;
+  font-family: var(--admin-font-secondary);
+  font-size: 0.81rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.anot-cat-pill:hover {
+  border-color: #D7B4B0;
+  background: #FBF2F0;
+  color: #8B4346;
+}
+
+.anot-cat-pill.active {
+  background: linear-gradient(135deg, #C77A77 0%, #B76A67 100%);
+  border-color: #B76A67;
+  color: #FFFFFF;
+  box-shadow: 0 5px 14px rgba(183, 106, 103, 0.26);
+}
+
+.anot-cat-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #EFE4E1;
+  color: #6E5A58;
+  font-family: var(--admin-font-brand);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.anot-cat-count.has-unseen {
+  background: #F3D9D7;
+  color: #8B4346;
+}
+
+.anot-cat-pill.active .anot-cat-count {
+  background: rgba(255, 255, 255, 0.24);
+  color: #FFFFFF;
+}
+
+.anot-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px solid #F3EAE7;
+}
+
+.anot-seg-group {
+  display: inline-flex;
+  background: #F7EEEC;
+  padding: 3px;
+  border-radius: 11px;
+  gap: 3px;
+}
+
+.anot-seg-btn {
+  border: none;
+  background: transparent;
+  color: #6B5A58;
+  font-family: var(--admin-font-brand);
+  font-size: 0.77rem;
+  font-weight: 500;
+  padding: 7px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.anot-seg-btn.active {
+  background: #FFFFFF;
+  color: #8B4346;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(130, 80, 75, 0.1);
+}
+
+.anot-action-btns {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.anot-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid #E5D7D3;
+  background: #FFFFFF;
+  color: #3E2F2E;
+  font-family: var(--admin-font-brand);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.anot-btn-outline:hover:not(:disabled) {
+  background: #FBF4F3;
+  border-color: #D2B8B3;
+}
+
+.anot-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #C77A77 0%, #B76A67 100%);
+  color: #FFFFFF;
+  font-family: var(--admin-font-brand);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 5px 14px rgba(183, 106, 103, 0.26);
+}
+
+.anot-btn-outline:disabled,
+.anot-btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.anot-spin {
+  animation: anotSpin 0.9s linear infinite;
+}
+
+@keyframes anotSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── FEED LIST ── */
+.anot-feed-card {
+  flex: 1;
+  background: #FFFFFF;
+  border: 1px solid #EFE4DF;
+  border-radius: 18px;
+  padding: 12px 16px;
+  box-shadow: 0 8px 24px rgba(145, 100, 95, 0.04);
+}
+
+.anot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.anot-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 15px 16px;
+  border-radius: 14px;
+  border: 1px solid #F2E8E5;
+  background: #FFFDFC;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.anot-item:hover {
+  border-color: #DFC3BE;
+  background: #FDF8F7;
+}
+
+.anot-item.unseen {
+  background: #FBF4F2;
+  border-color: #E7CBC7;
+}
+
+.anot-item.important {
+  border-left: 4px solid #BF726F;
+}
+
+.anot-item-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #F9EAE7;
+  color: #9E5550;
+}
+
+.anot-item-icon.important {
+  background: #F3D9D7;
+  color: #8B4346;
+}
+
+.anot-item-icon.neutral {
+  background: #F5EEEB;
+  color: #6B5A58;
+}
+
+.anot-item-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.anot-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 5px;
+  flex-wrap: wrap;
+}
+
+.anot-item-badges {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.anot-unseen-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #BF726F;
+  display: inline-block;
+}
+
+.anot-type-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-family: var(--admin-font-brand);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  background: #F8EAE8;
+  color: #9E5550;
+}
+
+.anot-type-pill.important {
+  background: #F2D8D6;
+  color: #8B4346;
+}
+
+.anot-type-pill.neutral {
+  background: #F3ECE9;
+  color: #6B5A58;
+}
+
+.anot-important-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-family: var(--admin-font-brand);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: #8B4346;
+  color: #FFFFFF;
+}
+
+.anot-item-time {
+  font-family: var(--admin-font-brand);
+  font-size: 0.72rem;
+  color: #937F7D;
+}
+
+.anot-item-title {
+  margin: 0 0 3px;
+  font-family: var(--admin-font-primary);
+  font-size: 1.03rem;
+  font-weight: 600;
+  color: #241B1A;
+}
+
+.anot-item-msg {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #6B5B59;
+}
+
+.anot-reminder-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-family: var(--admin-font-brand);
+  font-size: 0.71rem;
+  font-weight: 500;
+}
+
+.anot-reminder-strip.active {
+  background: #F5E1DF;
+  color: #8B4346;
+  border: 1px solid #E3C1BF;
+}
+
+.anot-reminder-strip.done {
+  background: #FAF3F1;
+  color: #8F7A78;
+  border: 1px solid #EFE4E1;
+}
+
+.anot-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.anot-seen-btn,
+.anot-open-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 9px;
+  font-family: var(--admin-font-brand);
+  font-size: 0.73rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.anot-seen-btn {
+  border: 1px solid #DFBDB9;
+  background: #FBF0EE;
+  color: #9E5550;
+}
+
+.anot-seen-btn:hover {
+  background: #BF726F;
+  border-color: #BF726F;
+  color: #FFFFFF;
+}
+
+.anot-open-btn {
+  border: 1px solid #E6DAD6;
+  background: #FFFFFF;
+  color: #4D3F3E;
+}
+
+.anot-open-btn:hover {
+  border-color: #C47674;
+  color: #8B4346;
+}
+
+.anot-del-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  border: 1px solid #EDE1DD;
+  background: #FFFFFF;
+  color: #8B4346;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.anot-del-btn:hover {
+  background: #F8EAE9;
+  border-color: #DFBCBA;
+}
+
+/* ── EMPTY STATE ── */
+.anot-empty-state {
+  text-align: center;
+  padding: 64px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.anot-empty-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #FBF0EE;
+  color: #BF726F;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.anot-empty-state h3 {
+  margin: 4px 0 0;
+  font-family: var(--admin-font-primary);
+  font-size: 1.25rem;
+  color: #261C1B;
+}
+
+.anot-empty-state p {
+  margin: 0;
+  max-width: 440px;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: #7E6D6B;
+}
+
+/* ── SKELETON SHIMMER ── */
+@keyframes anotShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.anot-skel-bone {
+  display: inline-block;
+  border-radius: 7px;
+  background: linear-gradient(90deg, #F2E5E1 25%, #FCF6F4 50%, #F2E5E1 75%);
+  background-size: 220% 100%;
+  animation: anotShimmer 1.5s ease-in-out infinite;
+}
+
+.anot-skel-rose {
+  background: linear-gradient(90deg, rgba(191, 114, 111, 0.24) 25%, rgba(191, 114, 111, 0.42) 50%, rgba(191, 114, 111, 0.24) 75%);
+  background-size: 220% 100%;
+  animation: anotShimmer 1.5s ease-in-out infinite;
+}
+
+/* ── INLINE CONTACT REPLY COMPOSER ── */
+.anot-mode-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.anot-email-view {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.anot-replied-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-family: var(--admin-font-brand);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  background: #F5E6E3;
+  color: #8B4346;
+  border: 1px solid #DFC2BC;
+}
+
+.anot-replied-pill.is-failed {
+  background: #EFE0DC;
+  color: #6B2D30;
+  border-color: #C98682;
+}
+
+.anot-reply-subject {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 13px;
+  border-radius: 10px;
+  border: 1px solid #E3CFC9;
+  background: #FFFFFF;
+  color: #231919;
+  font-family: var(--admin-font-secondary);
+  font-size: 0.85rem;
+}
+
+.anot-reply-subject:focus {
+  outline: none;
+  border-color: #BF726F;
+}
+
+.anot-open-btn.is-active {
+  background: #FBF4F2;
+  border-color: #BF726F;
+  color: #8B4346;
+}
+
+.anot-reply-history {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 10px 0 6px;
+}
+
+.anot-reply-bubble {
+  background: #FBF6F4;
+  border: 1px solid #EFE0DB;
+  border-left: 3px solid #BF726F;
+  border-radius: 10px;
+  padding: 9px 12px;
+}
+
+.anot-reply-bubble-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #8B4346;
+  margin-bottom: 4px;
+}
+
+.anot-reply-bubble-text {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: #463836;
+  white-space: pre-wrap;
+}
+
+.anot-reply-status {
+  margin: 8px 0 4px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.anot-reply-status.is-success {
+  background: #FBF4F2;
+  border: 1px solid #DFB9B4;
+  color: #7A3D3F;
+}
+
+.anot-reply-status.is-error {
+  background: #F7EAE7;
+  border: 1px solid #C98682;
+  color: #6E3437;
+}
+
+.anot-reply-box {
+  margin: 12px 0 6px;
+  padding: 14px;
+  border-radius: 14px;
+  background: #FCF8F6;
+  border: 1px solid #E5CFC9;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: default;
+}
+
+.anot-reply-box-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: #6B5A58;
+}
+
+.anot-reply-box-head strong {
+  color: #261C1B;
+}
+
+.anot-reply-close {
+  border: none;
+  background: transparent;
+  color: #8A7674;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.anot-reply-close:hover {
+  background: #F3E5E2;
+  color: #8B4346;
+}
+
+.anot-reply-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 13px;
+  border-radius: 11px;
+  border: 1px solid #E3CFC9;
+  background: #FFFFFF;
+  color: #231919;
+  font-family: var(--admin-font-secondary);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  resize: vertical;
+  min-height: 92px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.anot-reply-textarea:focus {
+  outline: none;
+  border-color: #BF726F;
+  box-shadow: 0 0 0 3px rgba(191, 114, 111, 0.14);
+}
+
+.anot-reply-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.anot-reply-hint {
+  font-size: 0.74rem;
+  color: #8A7674;
+}
+
+.anot-reply-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.anot-reply-cancel,
+.anot-reply-send {
+  height: 34px;
+  padding: 0 14px;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1100px) {
+  .anot-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .anot-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .anot-item {
+    flex-direction: column;
+  }
+
+  .anot-item-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}

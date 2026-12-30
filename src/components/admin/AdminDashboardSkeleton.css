@@ -1,0 +1,427 @@
+/* ==========================================================================
+   AdminDashboardSkeleton.css
+   Luxury shimmer skeleton screen for the boutique admin dashboard
+   ========================================================================== */
+
+@keyframes adminSkeletonShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.admin-skeleton-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  animation: adminSkeletonFadeIn 0.3s ease-out;
+}
+
+@keyframes adminSkeletonFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Base Shimmer Bone */
+.admin-skel-bone {
+  background: linear-gradient(
+    90deg,
+    rgba(240, 232, 226, 0.72) 0%,
+    rgba(255, 255, 255, 0.92) 50%,
+    rgba(240, 232, 226, 0.72) 100%
+  );
+  background-size: 250% 100%;
+  animation: adminSkeletonShimmer 1.8s infinite ease-in-out;
+  border-radius: 8px;
+  display: inline-block;
+}
+
+/* Skeleton Card Base */
+.admin-skel-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.90) 0%, rgba(254, 250, 246, 0.76) 100%);
+  border: 1px solid rgba(220, 212, 206, 0.7);
+  border-radius: 20px;
+  padding: 24px 26px;
+  box-shadow: 0 4px 20px rgba(100, 70, 60, 0.03);
+  box-sizing: border-box;
+}
+
+/* Row 1: KPI Grid Skeleton */
+.admin-skel-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.admin-skel-kpi-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 22px 24px;
+}
+
+.admin-skel-kpi-label {
+  width: 80px;
+  height: 12px;
+}
+
+.admin-skel-kpi-val {
+  width: 110px;
+  height: 36px;
+  border-radius: 10px;
+  margin: 6px 0 4px;
+}
+
+.admin-skel-kpi-sub {
+  width: 135px;
+  height: 13px;
+}
+
+/* Row Grid Bases */
+.admin-skel-row {
+  display: grid;
+  gap: 20px;
+}
+
+.admin-skel-row-two {
+  grid-template-columns: 2.15fr 1fr;
+}
+
+.admin-skel-row-three {
+  grid-template-columns: 1.85fr 1fr;
+}
+
+.admin-skel-row-four {
+  grid-template-columns: 1.7fr 1fr;
+}
+
+/* Card Header Common */
+.admin-skel-card-header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.admin-skel-tag {
+  width: 65px;
+  height: 11px;
+  margin-bottom: 8px;
+}
+
+.admin-skel-card-title {
+  width: 150px;
+  height: 24px;
+  border-radius: 6px;
+}
+
+.admin-skel-card-subtitle {
+  width: 210px;
+  height: 12px;
+  margin-top: 6px;
+}
+
+.admin-skel-view-all {
+  width: 80px;
+  height: 14px;
+}
+
+/* Chart Card Skeleton */
+.admin-skel-chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.admin-skel-chart-title {
+  width: 170px;
+  height: 26px;
+}
+
+.admin-skel-chart-subtitle {
+  width: 240px;
+  height: 13px;
+  margin-top: 6px;
+}
+
+.admin-skel-chart-pills {
+  display: flex;
+  gap: 6px;
+}
+
+.admin-skel-pill {
+  width: 60px;
+  height: 28px;
+  border-radius: 9999px;
+}
+
+.admin-skel-pill.active {
+  background: rgba(183, 110, 105, 0.25);
+}
+
+.admin-skel-chart-legend {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.admin-skel-legend-item {
+  width: 100px;
+  height: 12px;
+}
+
+.admin-skel-chart-canvas {
+  position: relative;
+  height: 230px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px 0;
+  box-sizing: border-box;
+}
+
+.admin-skel-chart-gridlines {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.admin-skel-gridline {
+  width: 100%;
+  height: 1px;
+  background: rgba(220, 210, 200, 0.4);
+}
+
+.admin-skel-wave-placeholder {
+  width: 100%;
+  height: 110px;
+  border-radius: 16px;
+  align-self: center;
+  margin-top: auto;
+  opacity: 0.85;
+}
+
+/* Key Metrics Skeleton */
+.admin-skel-metrics-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.admin-skel-metric-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-skel-metric-top {
+  display: flex;
+  justify-content: space-between;
+}
+
+.admin-skel-metric-name {
+  width: 110px;
+  height: 14px;
+}
+
+.admin-skel-metric-num {
+  width: 65px;
+  height: 14px;
+}
+
+.admin-skel-progress-bar {
+  width: 100%;
+  height: 7px;
+  border-radius: 9999px;
+}
+
+/* Latest Orders Table Skeleton */
+.admin-skel-table {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.admin-skel-thead {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(220, 210, 200, 0.45);
+}
+
+.admin-skel-th {
+  height: 12px;
+}
+
+.admin-skel-tbody {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-skel-tr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(235, 226, 220, 0.5);
+}
+
+.admin-skel-td-pill {
+  height: 16px;
+  border-radius: 6px;
+}
+
+.admin-skel-td-text {
+  height: 14px;
+  border-radius: 6px;
+}
+
+.admin-skel-td-status {
+  height: 22px;
+  border-radius: 9999px;
+}
+
+/* Top Products Skeleton */
+.admin-skel-products-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.admin-skel-product-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.admin-skel-product-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.admin-skel-product-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.admin-skel-product-name {
+  width: 130px;
+  height: 14px;
+}
+
+.admin-skel-product-stats {
+  width: 90px;
+  height: 12px;
+}
+
+.admin-skel-product-rank {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Customer Feedback Skeleton */
+.admin-skel-feedback-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.admin-skel-stars {
+  width: 95px;
+  height: 15px;
+}
+
+.admin-skel-quote-line {
+  height: 13px;
+}
+
+.admin-skel-feedback-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.admin-skel-feedback-author-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-skel-avatar-mini {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.admin-skel-author-name {
+  width: 80px;
+  height: 13px;
+}
+
+.admin-skel-feedback-date {
+  width: 65px;
+  height: 12px;
+}
+
+/* Quick Stats Skeleton */
+.admin-skel-glance-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.admin-skel-glance-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-skel-glance-num {
+  width: 65px;
+  height: 26px;
+  border-radius: 6px;
+}
+
+.admin-skel-glance-desc {
+  width: 95px;
+  height: 12px;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .admin-skel-kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .admin-skel-row-two,
+  .admin-skel-row-three,
+  .admin-skel-row-four {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-skel-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}

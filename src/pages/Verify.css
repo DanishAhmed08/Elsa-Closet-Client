@@ -1,0 +1,491 @@
+/* ==========================================================================
+   Verify.css - Luxury Boutique Account Verification Page
+   Matches reference screenshot pixel-for-pixel using bg1.png
+   ========================================================================== */
+
+.verify-page-container {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  overflow-x: clip;
+  font-family: var(--font-secondary);
+  color: #2B2523;
+  display: flex;
+  align-items: center;
+}
+
+/* ── Cinematic Background Layer (GSAP Slow Zoom Target) ── */
+.verify-bg-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  z-index: 1;
+  pointer-events: none;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* ── Top Left Back Button ── */
+.verify-back-btn {
+  position: absolute;
+  top: 32px;
+  left: 45px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: #2B2523;
+  font-family: var(--font-secondary);
+  font-size: 0.95rem;
+  font-weight: 500;
+  z-index: 50;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.verify-back-btn:hover {
+  color: #B76E69;
+  transform: translateX(-4px);
+}
+
+.verify-back-arrow {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+/* ── Main Two-Column Split Layout ── */
+.verify-main-layout {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 7% 0 7.5%;
+  box-sizing: border-box;
+  z-index: 10;
+}
+
+/* ── LEFT: Editorial Typography ── */
+.verify-left-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 480px;
+  user-select: none;
+  padding-bottom: 20px;
+}
+
+.verify-editorial-dash {
+  width: 36px;
+  height: 2px;
+  background-color: #B76E69;
+  border-radius: 2px;
+  margin-bottom: 22px;
+}
+
+.verify-hero-title-main {
+  font-family: var(--font-primary);
+  font-size: clamp(3.2rem, 4.6vw, 4.5rem);
+  font-weight: 400;
+  color: #2B2523;
+  line-height: 0.98;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+.verify-hero-title-sub {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: clamp(3.6rem, 5.2vw, 5.1rem);
+  font-weight: 400;
+  color: #B76E69;
+  line-height: 1.05;
+  margin: 0 0 24px 0;
+  letter-spacing: -0.5px;
+}
+
+.verify-hero-subtitle {
+  font-family: var(--font-secondary);
+  font-size: 0.8rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #7A706A;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* ── RIGHT: Single Floating Luxury Card (Glossy Glassmorphism) ── */
+.verify-card {
+  width: 100%;
+  max-width: 440px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.76) 0%, rgba(254, 250, 246, 0.62) 50%, rgba(255, 255, 255, 0.72) 100%);
+  border-radius: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 
+    0 24px 60px rgba(90, 60, 50, 0.09), 
+    0 4px 16px rgba(0, 0, 0, 0.02), 
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(18px) saturate(175%);
+  -webkit-backdrop-filter: blur(18px) saturate(175%);
+  padding: 44px 38px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+/* ── Card Title & Accent Dash ── */
+.verify-card-title {
+  font-family: var(--font-primary);
+  font-size: 2.35rem;
+  font-weight: 400;
+  color: #2B2523;
+  text-align: center;
+  margin: 0;
+  letter-spacing: -0.4px;
+  line-height: 1.15;
+}
+
+.verify-title-dash {
+  width: 32px;
+  height: 2px;
+  background-color: #B76E69;
+  border-radius: 2px;
+  margin: 12px auto 20px;
+}
+
+.verify-instruction {
+  font-family: var(--font-secondary);
+  font-size: 0.92rem;
+  color: #7E736D;
+  text-align: center;
+  margin: 0 0 24px 0;
+  line-height: 1.45;
+}
+
+/* ── Alerts ── */
+.verify-error-banner {
+  width: 100%;
+  background-color: rgba(253, 237, 236, 0.95);
+  border: 1px solid #E5C5C3;
+  color: #8B4346;
+  padding: 9px 16px;
+  border-radius: 12px;
+  font-size: 0.84rem;
+  margin-bottom: 16px;
+  text-align: center;
+  line-height: 1.4;
+  box-sizing: border-box;
+}
+
+.verify-success-banner {
+  width: 100%;
+  background-color: rgba(234, 250, 234, 0.95);
+  border: 1px solid #F9ECE9;
+  color: #9E5550;
+  padding: 9px 16px;
+  border-radius: 12px;
+  font-size: 0.84rem;
+  margin-bottom: 16px;
+  text-align: center;
+  line-height: 1.4;
+  box-sizing: border-box;
+}
+
+/* ── Form & 6-Digit OTP Inputs ── */
+.verify-form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  align-items: center;
+}
+
+.verify-otp-inputs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 26px;
+}
+
+.verify-otp-input {
+  width: 48px;
+  height: 56px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1.5px solid rgba(223, 213, 202, 0.88);
+  border-radius: 14px;
+  font-family: var(--font-secondary);
+  font-size: 1.45rem;
+  font-weight: 500;
+  color: #2B2523;
+  text-align: center;
+  outline: none;
+  box-sizing: border-box;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: all 0.25s ease;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+.verify-otp-input::placeholder {
+  color: #A89F98;
+  font-weight: 400;
+}
+
+.verify-otp-input:focus {
+  background: rgba(255, 255, 255, 0.98);
+  border-color: #B76E69;
+  box-shadow: 
+    0 0 0 3px rgba(183, 110, 105, 0.16), 
+    inset 0 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+/* ── Primary Submit Button (Pill Shape) ── */
+.verify-submit-btn {
+  width: 100%;
+  height: 52px;
+  background: linear-gradient(135deg, #BD736E 0%, #A85D57 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 9999px;
+  font-family: var(--font-secondary);
+  font-size: 0.96rem;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(183, 110, 105, 0.32);
+  transition: all 0.25s ease;
+  outline: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.verify-submit-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #B56964 0%, #9B504A 100%);
+  transform: translateY(-1.5px);
+  box-shadow: 0 12px 28px rgba(183, 110, 105, 0.40);
+}
+
+.verify-submit-btn:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 4px 12px rgba(183, 110, 105, 0.25);
+}
+
+.verify-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ── Resend Code Button ── */
+.verify-resend-btn {
+  background: none;
+  border: none;
+  color: #B76E69;
+  font-family: var(--font-secondary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+  margin: 18px 0 20px;
+  padding: 4px 8px;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.verify-resend-btn:hover:not(:disabled) {
+  color: #9C5752;
+  text-decoration: underline;
+}
+
+.verify-resend-btn:disabled {
+  color: #A89F98;
+  cursor: not-allowed;
+  text-decoration: none;
+}
+
+/* ── Subtle Divider Line ── */
+.verify-divider {
+  width: 100%;
+  height: 1px;
+  background: rgba(220, 208, 198, 0.55);
+  margin-bottom: 20px;
+}
+
+/* ── Card Footer ── */
+.verify-footer-text {
+  font-family: var(--font-secondary);
+  font-size: 0.9rem;
+  color: #7E736D;
+  text-align: center;
+}
+
+.verify-login-link {
+  color: #B76E69;
+  font-weight: 500;
+  text-decoration: none;
+  margin-left: 4px;
+  transition: color 0.2s ease;
+}
+
+.verify-login-link:hover {
+  color: #9C5752;
+  text-decoration: underline;
+}
+
+/* ── Responsive Styling for Tablets & Mobile Devices ── */
+@media (max-width: 980px) {
+  .verify-page-container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(250, 245, 240, 0.72) 0%, rgba(245, 236, 229, 0.56) 100%);
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .verify-page-container {
+    height: auto;
+    min-height: 100dvh;
+    padding: 80px 20px 40px;
+    align-items: center;
+    overflow-y: auto;
+  }
+
+  .verify-main-layout {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    gap: 28px;
+  }
+
+  .verify-left-content {
+    align-items: center;
+    text-align: center;
+    padding-bottom: 0;
+  }
+
+  .verify-editorial-dash {
+    margin: 0 auto 16px;
+  }
+
+  .verify-hero-title-main {
+    font-size: 2.8rem;
+  }
+
+  .verify-hero-title-sub {
+    font-size: 3.2rem;
+    margin-bottom: 12px;
+  }
+
+  .verify-card {
+    max-width: 420px;
+    padding: 36px 28px 30px;
+  }
+
+  .verify-otp-input {
+    width: 42px;
+    height: 50px;
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-height: 700px) and (min-width: 981px) {
+  .verify-page-container {
+    height: auto;
+    padding: 64px 0 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .verify-page-container {
+    height: 100dvh;
+    min-height: 100dvh;
+    padding: 52px 16px 16px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .verify-main-layout {
+    height: auto;
+    gap: 0;
+  }
+
+  .verify-left-content {
+    display: none;
+  }
+
+  .verify-back-btn {
+    top: 16px;
+    left: 16px;
+    font-size: 0.86rem;
+  }
+
+  .verify-card {
+    max-width: 390px;
+    border-radius: 26px;
+    padding: 24px 18px 20px;
+  }
+
+  .verify-card-title {
+    font-size: 1.8rem;
+  }
+
+  .verify-title-dash {
+    margin: 8px auto 12px;
+  }
+
+  .verify-instruction {
+    font-size: 0.84rem;
+    margin-bottom: 16px;
+  }
+
+  .verify-otp-inputs {
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+
+  .verify-otp-input {
+    width: 40px;
+    height: 46px;
+    font-size: 1.15rem;
+    border-radius: 10px;
+  }
+
+  .verify-submit-btn {
+    height: 46px;
+    font-size: 0.9rem;
+  }
+
+  .verify-resend-btn {
+    margin: 12px 0 14px;
+    font-size: 0.86rem;
+  }
+
+  .verify-divider {
+    margin-bottom: 14px;
+  }
+
+  .verify-footer-text {
+    font-size: 0.84rem;
+  }
+}
+
+@media (max-width: 375px) {
+  .verify-otp-inputs {
+    gap: 4px;
+  }
+
+  .verify-otp-input {
+    width: 35px;
+    height: 44px;
+    font-size: 1.05rem;
+  }
+}

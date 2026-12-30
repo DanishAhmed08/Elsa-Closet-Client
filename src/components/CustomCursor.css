@@ -1,0 +1,50 @@
+/* ==========================================================================
+   CustomCursor.css - Awwwards Luxury Custom Cursor
+   Ultra-smooth GSAP driven follower
+   ========================================================================== */
+
+.custom-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background-color: #b76e69;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s ease;
+}
+
+.custom-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid rgba(183, 110, 105, 0.55);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, opacity 0.3s ease;
+  will-change: transform;
+}
+
+/* Hovering over clickable interactive items */
+.custom-cursor-ring.cursor-hovered {
+  width: 54px;
+  height: 54px;
+  border-color: #b76e69;
+  background-color: rgba(183, 110, 105, 0.08);
+  backdrop-filter: blur(1px);
+}
+
+/* Hide on touch devices / tablets without precision mouse pointer */
+@media (hover: none) or (pointer: coarse) {
+  .custom-cursor-dot,
+  .custom-cursor-ring {
+    display: none !important;
+  }
+}
